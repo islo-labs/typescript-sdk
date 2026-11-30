@@ -6,7 +6,7 @@
  * If you include example requests/responses in your fern definition,
  * you will have tests automatically generated for you.
  */
-import { Islo } from "../src/index.js";
+import { type IsloApi, Islo } from "../src/index.js";
 
 describe("test", () => {
     it("default", () => {
@@ -51,5 +51,19 @@ describe("test", () => {
 
         expect(auth.headers.Authorization).toBe("Bearer session-jwt");
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+});
+
+describe("platform event selectors", () => {
+    it("represents Job completion and legacy Line selectors", () => {
+        const job: IsloApi.EventTriggerSectionInput = {
+            event: "islo.job_run.finished",
+            selector: { jobs: ["ci"] },
+        };
+        const restored: IsloApi.EventTriggerSectionOutput = JSON.parse(JSON.stringify(job));
+        expect(restored).toEqual({ event: "islo.job_run.finished", selector: { jobs: ["ci"] } });
+        expect(restored.lines).toBeUndefined();
+        const line: IsloApi.EventTriggerSectionInput = { event: "islo.line_run.finished", lines: ["ci"] };
+        expect(line.lines).toEqual(["ci"]);
     });
 });

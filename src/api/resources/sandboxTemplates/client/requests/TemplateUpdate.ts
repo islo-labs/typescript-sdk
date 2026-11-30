@@ -15,7 +15,7 @@ export interface TemplateUpdate {
     gateway_profile_name?: string | null;
     init?: IsloApi.TemplateUpdateInit | null;
     lifecycle?: IsloApi.LifecyclePolicy | null;
-    manifest_sources?: Record<string, TemplateUpdate.ManifestSources.Value>[] | null;
+    manifest_sources?: Record<string, TemplateUpdate.ManifestSources.Item>[] | null;
     memory_mb?: number | null;
     platform?: TemplateUpdate.Platform;
     snapshot_name?: string | null;

@@ -13,7 +13,7 @@ export interface MachineResponse {
     level?: MachineResponse.Level | undefined;
     lifecycle: IsloApi.LifecyclePolicy | null;
     line_name: string;
-    manifest_sources?: Record<string, MachineResponse.ManifestSources.Value>[] | undefined;
+    manifest_sources?: Record<string, MachineResponse.ManifestSources.Item>[] | undefined;
     memory_mb: number;
     name: string;
     platform?: MachineResponse.Platform | undefined;
