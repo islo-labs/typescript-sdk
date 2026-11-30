@@ -3,19 +3,22 @@
 import type * as IsloApi from "../index.js";
 
 export interface KnowledgeItemResponse {
+    /** Text content; empty for image, video, audio, document, and HTML resources. Use the content endpoint for files. */
+    body: string;
+    byte_size?: (number | null) | undefined;
+    created_at: string;
+    /** Whether the item appears in lists, search, and tag suggestions. Hidden items remain accessible by identifier with the same permissions. */
+    discoverable?: boolean | undefined;
+    format: string;
     id: string;
+    level: IsloApi.KnowledgeLevel;
+    links: IsloApi.KnowledgeLinkResponse[];
+    metadata: Record<string, unknown>;
     /** Unique lowercase identifier (letters, digits, hyphens). Set at creation and cannot be changed. */
     slug: string;
-    type: IsloApi.KnowledgeLevel;
-    level: IsloApi.KnowledgeLevel;
-    format: string;
-    body: string;
-    metadata: Record<string, unknown>;
     status: IsloApi.KnowledgeStatus;
-    links: IsloApi.KnowledgeLinkResponse[];
-    created_at: string;
+    type: IsloApi.KnowledgeLevel;
     updated_at: string;
     version_id?: (string | null) | undefined;
     version_number?: (number | null) | undefined;
-    byte_size?: (number | null) | undefined;
 }

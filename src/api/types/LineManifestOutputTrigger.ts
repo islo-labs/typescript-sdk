@@ -3,12 +3,17 @@
 import type * as IsloApi from "../index.js";
 
 export type LineManifestOutputTrigger =
+    | IsloApi.LineManifestOutputTrigger.Event
     | IsloApi.LineManifestOutputTrigger.IntegrationTrigger
     | IsloApi.LineManifestOutputTrigger.Manual
     | IsloApi.LineManifestOutputTrigger.Schedule
     | IsloApi.LineManifestOutputTrigger.Webhook;
 
 export namespace LineManifestOutputTrigger {
+    export interface Event extends IsloApi.EventTriggerSectionOutput {
+        type: "event";
+    }
+
     export interface IntegrationTrigger extends IsloApi.IntegrationTriggerSectionOutput {
         type: "integration_trigger";
     }

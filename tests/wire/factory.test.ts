@@ -5,1010 +5,56 @@ import { Islo } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("FactoryClient", () => {
-    test("validate_factory_line_manifest (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [{ id: "id", job: "job" }],
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/validate")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .build();
-
-        const response = await client.factory.validateFactoryLineManifest({
-            name: "name",
-            body: {
-                manifest: {
-                    line: {
-                        name: "name",
-                    },
-                    trigger: {
-                        type: "integration_trigger",
-                        provider: "provider",
-                        name: "name",
-                        selector: {
-                            provider: "github",
-                        },
-                    },
-                    stages: [
-                        {
-                            id: "id",
-                            job: "job",
-                        },
-                    ],
-                },
-            },
-        });
-        expect(response).toEqual(undefined);
-    });
-
-    test("validate_factory_line_manifest (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [
-                    { id: "id", job: "job" },
-                    { id: "id", job: "job" },
-                ],
-            },
-        };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/validate")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.validateFactoryLineManifest({
-                name: "name",
-                body: {
-                    manifest: {
-                        line: {
-                            name: "name",
-                        },
-                        trigger: {
-                            type: "integration_trigger",
-                            provider: "provider",
-                            name: "name",
-                            selector: {
-                                provider: "github",
-                            },
-                        },
-                        stages: [
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                        ],
-                    },
-                },
-            });
-        }).rejects.toThrow(IsloApi.UnauthorizedError);
-    });
-
-    test("validate_factory_line_manifest (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [
-                    { id: "id", job: "job" },
-                    { id: "id", job: "job" },
-                ],
-            },
-        };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/validate")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.validateFactoryLineManifest({
-                name: "name",
-                body: {
-                    manifest: {
-                        line: {
-                            name: "name",
-                        },
-                        trigger: {
-                            type: "integration_trigger",
-                            provider: "provider",
-                            name: "name",
-                            selector: {
-                                provider: "github",
-                            },
-                        },
-                        stages: [
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                        ],
-                    },
-                },
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("deploy_factory_line (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [{ id: "id", job: "job" }],
-            },
-        };
-        const rawResponseBody = {
-            id: "id",
-            version_number: 1,
-            content_hash: "content_hash",
-            deployed_at: "2024-01-15T09:30:00Z",
-            manifest: {
-                line: { name: "name", description: "description", category: "category" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                    filters: [{ op: "all", conditions: [] }],
-                    outputs: { key: { type: "trigger_path", path: "path" } },
-                },
-                stages: [{ id: "id", job: "job" }],
-                transitions: [
-                    { type: "agentic", id: "id", from: "from", instructions: { type: "knowledge", slug: "slug" } },
-                ],
-                agent: { instructions: { type: "knowledge", slug: "slug" } },
-                limits: { max_iterations: 1, budget_usd: "budget_usd", timeout: "timeout" },
-            },
-            input_params: [
-                {
-                    name: "name",
-                    type: "string",
-                    items: "string",
-                    required: true,
-                    default: { key: "value" },
-                    description: "description",
-                    pattern: "pattern",
-                    prefix: "prefix",
-                },
-            ],
-        };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/deploy")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.deployFactoryLine({
-            name: "name",
-            body: {
-                manifest: {
-                    line: {
-                        name: "name",
-                    },
-                    trigger: {
-                        type: "integration_trigger",
-                        provider: "provider",
-                        name: "name",
-                        selector: {
-                            provider: "github",
-                        },
-                    },
-                    stages: [
-                        {
-                            id: "id",
-                            job: "job",
-                        },
-                    ],
-                },
-            },
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("deploy_factory_line (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [
-                    { id: "id", job: "job" },
-                    { id: "id", job: "job" },
-                ],
-            },
-        };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/deploy")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.deployFactoryLine({
-                name: "name",
-                body: {
-                    manifest: {
-                        line: {
-                            name: "name",
-                        },
-                        trigger: {
-                            type: "integration_trigger",
-                            provider: "provider",
-                            name: "name",
-                            selector: {
-                                provider: "github",
-                            },
-                        },
-                        stages: [
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                        ],
-                    },
-                },
-            });
-        }).rejects.toThrow(IsloApi.UnauthorizedError);
-    });
-
-    test("deploy_factory_line (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {
-            manifest: {
-                line: { name: "name" },
-                trigger: {
-                    type: "integration_trigger",
-                    provider: "provider",
-                    name: "name",
-                    selector: { provider: "github" },
-                },
-                stages: [
-                    { id: "id", job: "job" },
-                    { id: "id", job: "job" },
-                ],
-            },
-        };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/deploy")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.deployFactoryLine({
-                name: "name",
-                body: {
-                    manifest: {
-                        line: {
-                            name: "name",
-                        },
-                        trigger: {
-                            type: "integration_trigger",
-                            provider: "provider",
-                            name: "name",
-                            selector: {
-                                provider: "github",
-                            },
-                        },
-                        stages: [
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                            {
-                                id: "id",
-                                job: "job",
-                            },
-                        ],
-                    },
-                },
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("list_factory_lines (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = [
-            {
-                id: "id",
-                name: "name",
-                description: "description",
-                status: "status",
-                category: "category",
-                stage_count: 1,
-                trigger_type: "trigger_type",
-                latest_version_number: 1,
-                resolved_stages: [{ id: "id", job: "job" }],
-                created_at: "2024-01-15T09:30:00Z",
-                latest_version: {
-                    id: "id",
-                    version_number: 1,
-                    content_hash: "content_hash",
-                    deployed_at: "2024-01-15T09:30:00Z",
-                    manifest: {
-                        line: { name: "name" },
-                        trigger: {
-                            type: "integration_trigger",
-                            provider: "provider",
-                            name: "name",
-                            selector: { provider: "github" },
-                        },
-                        stages: [{ id: "id", job: "job" }],
-                    },
-                    input_params: [{ name: "name", type: "string" }],
-                },
-            },
-        ];
-
-        server.mockEndpoint().get("/factory/lines").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
-
-        const response = await client.factory.listFactoryLines();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("list_factory_lines (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server.mockEndpoint().get("/factory/lines").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
-
-        await expect(async () => {
-            return await client.factory.listFactoryLines();
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("get_factory_line (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            id: "id",
-            name: "name",
-            description: "description",
-            status: "status",
-            category: "category",
-            stage_count: 1,
-            trigger_type: "trigger_type",
-            latest_version_number: 1,
-            resolved_stages: [
-                {
-                    id: "id",
-                    job: "job",
-                    description: "description",
-                    kind: "agent",
-                    harness: "codex",
-                    agent_model: "agent_model",
-                    agent_role: "agent_role",
-                    runtime: "runtime",
-                    params: [{ name: "name", type: "string" }],
-                },
-            ],
-            created_at: "2024-01-15T09:30:00Z",
-            latest_version: {
-                id: "id",
-                version_number: 1,
-                content_hash: "content_hash",
-                deployed_at: "2024-01-15T09:30:00Z",
-                manifest: {
-                    line: { name: "name" },
-                    trigger: {
-                        type: "integration_trigger",
-                        provider: "provider",
-                        name: "name",
-                        selector: { provider: "github" },
-                    },
-                    stages: [{ id: "id", job: "job" }],
-                    transitions: [
-                        { type: "agentic", id: "id", from: "from", instructions: { type: "knowledge", slug: "slug" } },
-                    ],
-                },
-                input_params: [{ name: "name", type: "string" }],
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.getFactoryLine({
-            name: "name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("get_factory_line (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.getFactoryLine({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("update_factory_line (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = {
-            id: "id",
-            name: "name",
-            description: "description",
-            status: "status",
-            category: "category",
-            stage_count: 1,
-            trigger_type: "trigger_type",
-            latest_version_number: 1,
-            resolved_stages: [
-                {
-                    id: "id",
-                    job: "job",
-                    description: "description",
-                    kind: "agent",
-                    harness: "codex",
-                    agent_model: "agent_model",
-                    agent_role: "agent_role",
-                    runtime: "runtime",
-                    params: [{ name: "name", type: "string" }],
-                },
-            ],
-            created_at: "2024-01-15T09:30:00Z",
-            latest_version: {
-                id: "id",
-                version_number: 1,
-                content_hash: "content_hash",
-                deployed_at: "2024-01-15T09:30:00Z",
-                manifest: {
-                    line: { name: "name" },
-                    trigger: {
-                        type: "integration_trigger",
-                        provider: "provider",
-                        name: "name",
-                        selector: { provider: "github" },
-                    },
-                    stages: [{ id: "id", job: "job" }],
-                    transitions: [
-                        { type: "agentic", id: "id", from: "from", instructions: { type: "knowledge", slug: "slug" } },
-                    ],
-                },
-                input_params: [{ name: "name", type: "string" }],
-            },
-        };
-
-        server
-            .mockEndpoint()
-            .patch("/factory/lines/name")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.updateFactoryLine({
-            name: "name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("update_factory_line (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .patch("/factory/lines/name")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.updateFactoryLine({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnauthorizedError);
-    });
-
-    test("update_factory_line (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .patch("/factory/lines/name")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.updateFactoryLine({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.NotFoundError);
-    });
-
-    test("update_factory_line (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .patch("/factory/lines/name")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.updateFactoryLine({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("list_factory_line_versions (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = [
-            {
-                id: "id",
-                version_number: 1,
-                content_hash: "content_hash",
-                deployed_at: "2024-01-15T09:30:00Z",
-                manifest: {
-                    line: { name: "name" },
-                    trigger: {
-                        type: "integration_trigger",
-                        provider: "provider",
-                        name: "name",
-                        selector: { provider: "github" },
-                    },
-                    stages: [{ id: "id", job: "job" }],
-                    transitions: [
-                        { type: "agentic", id: "id", from: "from", instructions: { type: "knowledge", slug: "slug" } },
-                    ],
-                },
-                input_params: [{ name: "name", type: "string" }],
-            },
-        ];
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name/versions")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.listFactoryLineVersions({
-            name: "name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("list_factory_line_versions (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name/versions")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.listFactoryLineVersions({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("list_factory_line_runs_for_line (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = [
-            {
-                id: "id",
-                line_name: "line_name",
-                line_version_id: "line_version_id",
-                status: "status",
-                trigger: {
-                    source: "source",
-                    provider: "provider",
-                    event_name: "event_name",
-                    delivery_id: "delivery_id",
-                    payload: { key: "value" },
-                },
-                region: "region",
-                run_params: { key: "value" },
-                stages: [{ stage_name: "stage_name", stage_order: 1, iteration: 1, status: "status" }],
-                artifact_count: 1,
-                artifacts: [{}],
-                error_message: "error_message",
-                failure: {
-                    code: "manifest_no_stages",
-                    domain: "platform",
-                    error_code: "error_code",
-                    failure_class: "failure_class",
-                    error_message: "error_message",
-                    error_details: { key: "value" },
-                    stage_name: "stage_name",
-                    stage_step: "stage_step",
-                    task_name: "task_name",
-                },
-                started_at: "2024-01-15T09:30:00Z",
-                completed_at: "2024-01-15T09:30:00Z",
-                created_at: "2024-01-15T09:30:00Z",
-            },
-        ];
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name/runs")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.listFactoryLineRunsForLine({
-            name: "name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("list_factory_line_runs_for_line (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/factory/lines/name/runs")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.listFactoryLineRunsForLine({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("trigger_factory_line_run (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = {
-            id: "id",
-            line_name: "line_name",
-            line_version_id: "line_version_id",
-            workflow_run_id: "workflow_run_id",
-            status: "status",
-            trigger: {
-                source: "source",
-                provider: "provider",
-                event_name: "event_name",
-                delivery_id: "delivery_id",
-                payload: { key: "value" },
-            },
-            region: "region",
-            run_params: { key: "value" },
-            result_payload: { key: "value" },
-            error_message: "error_message",
-            iteration_count: 1,
-            budget_used_usd: "budget_used_usd",
-            retry: { stage_name: "stage_name" },
-            stages: [
-                {
-                    stage_name: "stage_name",
-                    stage_order: 1,
-                    iteration: 1,
-                    status: "status",
-                    outcome: "outcome",
-                    job_run_id: "job_run_id",
-                    started_at: "2024-01-15T09:30:00Z",
-                    completed_at: "2024-01-15T09:30:00Z",
-                    artifact_count: 1,
-                    input_payload: { key: "value" },
-                    result_payload: { key: "value" },
-                    artifacts: [{ key: "value" }],
-                },
-            ],
-            failure: {
-                code: "manifest_no_stages",
-                domain: "platform",
-                error_code: "error_code",
-                failure_class: "failure_class",
-                error_message: "error_message",
-                error_details: { key: "value" },
-                stage_name: "stage_name",
-                stage_step: "stage_step",
-                task_name: "task_name",
-            },
-            started_at: "2024-01-15T09:30:00Z",
-            completed_at: "2024-01-15T09:30:00Z",
-            created_at: "2024-01-15T09:30:00Z",
-        };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/runs")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.factory.triggerFactoryLineRun({
-            name: "name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("trigger_factory_line_run (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = {};
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/factory/lines/name/runs")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.factory.triggerFactoryLineRun({
-                name: "name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
     test("list_factory_line_runs (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
-        const rawResponseBody = [
-            {
-                id: "id",
-                line_name: "line_name",
-                line_version_id: "line_version_id",
-                status: "status",
-                trigger: {
-                    source: "source",
-                    provider: "provider",
-                    event_name: "event_name",
-                    delivery_id: "delivery_id",
-                    payload: { key: "value" },
-                },
-                region: "region",
-                run_params: { key: "value" },
-                stages: [{ stage_name: "stage_name", stage_order: 1, iteration: 1, status: "status" }],
-                artifact_count: 1,
-                artifacts: [{}],
-                error_message: "error_message",
-                failure: {
-                    code: "manifest_no_stages",
-                    domain: "platform",
-                    error_code: "error_code",
-                    failure_class: "failure_class",
+        const rawResponseBody = {
+            items: [
+                {
+                    artifact_count: 1,
+                    artifacts: [{}],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
                     error_message: "error_message",
-                    error_details: { key: "value" },
-                    stage_name: "stage_name",
-                    stage_step: "stage_step",
-                    task_name: "task_name",
+                    factory_id: "factory_id",
+                    factory_name: "factory_name",
+                    id: "id",
+                    inference_cost_cents: 1,
+                    line_name: "line_name",
+                    line_version_id: "line_version_id",
+                    manager_turns: [{ state: "state", workflow_run_id: "workflow_run_id" }],
+                    name: "name",
+                    open_question: {
+                        asked_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                    },
+                    owners: [{ provider: "provider", role: "coordinator" }],
+                    region: "region",
+                    run_as: { display_name: "display_name", id: "id" },
+                    run_params: { key: "value" },
+                    stages: [{ iteration: 1, stage_name: "stage_name", stage_order: 1, status: "status" }],
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    stop: { stopped_at: "2024-01-15T09:30:00Z" },
+                    total_cost_cents: 1,
+                    trigger: { source: "source" },
+                    triggered_by_actor: { type: "user" },
+                    waiting_for_answer: true,
+                    waiting_machine: { name: "name", reason: "waiting_for_machine", waiting_since: "waiting_since" },
                 },
-                started_at: "2024-01-15T09:30:00Z",
-                completed_at: "2024-01-15T09:30:00Z",
-                created_at: "2024-01-15T09:30:00Z",
-            },
-        ];
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
 
         server.mockEndpoint().get("/factory/line-runs").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
@@ -1021,6 +67,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1033,64 +80,269 @@ describe("FactoryClient", () => {
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 
+    test("list_factory_line_run_facets (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { facets: { key: [{ key: "value" }] } };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/facets")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.listFactoryLineRunFacets({
+            fields: ["fields"],
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_line_run_facets (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/facets")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineRunFacets();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_factory_latest_line_runs (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    created_at: "2024-01-15T09:30:00Z",
+                    line_id: "line_id",
+                    line_name: "line_name",
+                    status: "status",
+                    waiting_for_answer: true,
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/latest-by-line")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.listFactoryLatestLineRuns();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_latest_line_runs (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/latest-by-line")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLatestLineRuns();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
     test("get_factory_line_run (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
-            id: "id",
-            line_name: "line_name",
-            line_version_id: "line_version_id",
-            workflow_run_id: "workflow_run_id",
-            status: "status",
-            trigger: {
-                source: "source",
-                provider: "provider",
-                event_name: "event_name",
-                delivery_id: "delivery_id",
-                payload: { key: "value" },
-            },
-            region: "region",
-            run_params: { key: "value" },
-            result_payload: { key: "value" },
-            error_message: "error_message",
-            iteration_count: 1,
-            budget_used_usd: "budget_used_usd",
-            retry: { stage_name: "stage_name" },
-            stages: [
-                {
-                    stage_name: "stage_name",
-                    stage_order: 1,
-                    iteration: 1,
-                    status: "status",
-                    outcome: "outcome",
-                    job_run_id: "job_run_id",
-                    started_at: "2024-01-15T09:30:00Z",
-                    completed_at: "2024-01-15T09:30:00Z",
-                    artifact_count: 1,
-                    input_payload: { key: "value" },
-                    result_payload: { key: "value" },
-                    artifacts: [{ key: "value" }],
-                },
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
             failure: {
                 code: "manifest_no_stages",
                 domain: "platform",
                 error_code: "error_code",
-                failure_class: "failure_class",
-                error_message: "error_message",
                 error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
                 stage_name: "stage_name",
                 stage_step: "stage_step",
                 task_name: "task_name",
             },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
             started_at: "2024-01-15T09:30:00Z",
-            completed_at: "2024-01-15T09:30:00Z",
-            created_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
         };
 
         server
@@ -1112,6 +364,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1132,46 +385,648 @@ describe("FactoryClient", () => {
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 
+    test("rename_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { name: "name" };
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/line-runs/run_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.renameFactoryLineRun({
+            run_id: "run_id",
+            body: {
+                name: "name",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("rename_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { name: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/line-runs/run_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.renameFactoryLineRun({
+                run_id: "run_id",
+                body: {
+                    name: "x",
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("ask_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { message: "message" };
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/ask")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.askFactoryLineRun({
+            run_id: "run_id",
+            body: {
+                message: "message",
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ask_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { message: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/ask")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.askFactoryLineRun({
+                run_id: "run_id",
+                body: {
+                    message: "x",
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("ask_factory_line_run (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/ask")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.askFactoryLineRun({
+                run_id: "run_id",
+                body: {
+                    message: "x",
+                },
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("ask_factory_line_run (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { message: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/ask")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.askFactoryLineRun({
+                run_id: "run_id",
+                body: {
+                    message: "x",
+                },
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("ask_factory_line_run (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { message: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/ask")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.askFactoryLineRun({
+                run_id: "run_id",
+                body: {
+                    message: "x",
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("get_factory_line_run_conversation (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            chat_sandbox: { name: "name", region: "region" },
+            composer: { state: "awaiting_answer", item_id: "item_id" },
+            items: [
+                {
+                    kind: "control",
+                    action: "stopped",
+                    actor: { kind: "manager", workflow_run_id: "workflow_run_id" },
+                    at: "2024-01-15T09:30:00Z",
+                    fanout_count: 1,
+                    id: "id",
+                    reason: "reason",
+                    target_stage: "target_stage",
+                    target_stages: ["target_stages"],
+                },
+            ],
+            line_runs: [
+                {
+                    completed_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    factory_key: "factory_key",
+                    name: "name",
+                    run_id: "run_id",
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    waiting_for_answer: true,
+                },
+            ],
+            manager_running: true,
+            needs_user_input: true,
+            pending_line_runs: [
+                {
+                    factory_key: "factory_key",
+                    name: "name",
+                    run_id: "run_id",
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    waiting_for_answer: true,
+                },
+            ],
+            surfaces: [
+                {
+                    label: "label",
+                    sandbox: { name: "name", region: "region" },
+                    stage_name: "stage_name",
+                    stage_visit_id: "stage_visit_id",
+                    target: { kind: "knowledge", slug: "slug" },
+                },
+            ],
+            version: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/conversation")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.getFactoryLineRunConversation({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_factory_line_run_conversation (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/conversation")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.getFactoryLineRunConversation({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
     test("get_factory_line_run_debug (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
-            id: "id",
-            line_name: "line_name",
-            line_version_id: "line_version_id",
-            status: "status",
-            triggered_by: "triggered_by",
-            region: "region",
-            started_at: "2024-01-15T09:30:00Z",
             completed_at: "2024-01-15T09:30:00Z",
             error_message: "error_message",
             failure_summary: {
+                compute_command_id: "compute_command_id",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
                 stage_name: "stage_name",
                 step_name: "step_name",
-                failure_class: "failure_class",
-                error_code: "error_code",
-                error_message: "error_message",
-                error_details: { key: "value" },
-                compute_command_id: "compute_command_id",
             },
+            id: "id",
+            line_name: "line_name",
+            line_version_id: "line_version_id",
+            region: "region",
             stages: [
                 {
-                    stage_name: "stage_name",
-                    stage_order: 1,
                     iteration: 1,
-                    status: "status",
-                    outcome: "outcome",
-                    reason: "reason",
                     job_run_id: "job_run_id",
                     job_version_id: "job_version_id",
+                    outcome: "outcome",
+                    reason: "reason",
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    status: "status",
                     steps: [{}],
                 },
             ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            triggered_by: "triggered_by",
         };
 
         server
@@ -1193,6 +1048,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1218,6 +1074,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1238,15 +1095,2505 @@ describe("FactoryClient", () => {
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 
+    test("list_factory_line_run_events (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    created_at: "2024-01-15T09:30:00Z",
+                    event_type: "event_type",
+                    id: "id",
+                    payload: { key: "value" },
+                    resolved_question_id: "resolved_question_id",
+                    sequence: 1,
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/events")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.listFactoryLineRunEvents({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_line_run_events (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/events")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineRunEvents({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("list_factory_line_run_events (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/events")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineRunEvents({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("list_factory_line_run_events (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/events")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineRunEvents({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("get_my_tenant_line_run_membership (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { can_unsubscribe: true, is_collaborator: true, role: "role" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.getMyTenantLineRunMembership({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_my_tenant_line_run_membership (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.getMyTenantLineRunMembership({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("join_tenant_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { can_unsubscribe: true, is_collaborator: true, role: "role" };
+
+        server
+            .mockEndpoint()
+            .put("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.joinTenantLineRun({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("join_tenant_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.joinTenantLineRun({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("leave_tenant_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { can_unsubscribe: true, is_collaborator: true, role: "role" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.leaveTenantLineRun({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("leave_tenant_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/line-runs/run_id/membership")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.leaveTenantLineRun({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("post_factory_line_run_message (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            message: {
+                at: "2024-01-15T09:30:00Z",
+                attachments: [
+                    {
+                        knowledge_id: "knowledge_id",
+                        mime: "mime",
+                        name: "name",
+                        size: 1,
+                        slug: "slug",
+                        version_id: "version_id",
+                        version_number: 1,
+                    },
+                ],
+                author: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                channel: "web",
+                client_message_id: "client_message_id",
+                id: "id",
+                kind: "user_message",
+                mcp: [{ key: "key", url: "url" }],
+                recipient: { kind: "manager", stage_ref: { stage_name: "stage_name" } },
+                relayed_for: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                reply_to_item_id: "reply_to_item_id",
+                skills: ["skills"],
+                source_chat_factory_key: "source_chat_factory_key",
+                source_chat_id: "source_chat_id",
+                text: "text",
+                workflow_run_id: "workflow_run_id",
+            },
+            recipient: { kind: "manager", stage_ref: { job_run_id: "job_run_id", stage_name: "stage_name" } },
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/messages")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.postFactoryLineRunMessage({
+            run_id: "run_id",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("post_factory_line_run_message (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/messages")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.postFactoryLineRunMessage({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("ask_factory_line_run_question (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {
+            questions: [{ id: "id", kind: "single_choice", options: [{ id: "id", label: "label" }], prompt: "prompt" }],
+        };
+        const rawResponseBody = {
+            answer: "answer",
+            answer_message: {
+                at: "2024-01-15T09:30:00Z",
+                attachments: [
+                    {
+                        knowledge_id: "knowledge_id",
+                        mime: "mime",
+                        name: "name",
+                        size: 1,
+                        slug: "slug",
+                        version_id: "version_id",
+                        version_number: 1,
+                    },
+                ],
+                author: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                channel: "web",
+                client_message_id: "client_message_id",
+                id: "id",
+                kind: "user_message",
+                mcp: [{ key: "key", url: "url" }],
+                recipient: { kind: "manager", stage_ref: { stage_name: "stage_name" } },
+                relayed_for: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                reply_to_item_id: "reply_to_item_id",
+                skills: ["skills"],
+                source_chat_factory_key: "source_chat_factory_key",
+                source_chat_id: "source_chat_id",
+                text: "text",
+                workflow_run_id: "workflow_run_id",
+            },
+            answered: true,
+            answers: { key: "value" },
+            at: "2024-01-15T09:30:00Z",
+            briefing: "briefing",
+            dismissed: true,
+            id: "id",
+            kind: "question",
+            other: { key: "value" },
+            questions: [
+                { id: "id", kind: "text", options: [{ id: "id", label: "label" }], prompt: "prompt", required: true },
+            ],
+            raw_text: "raw_text",
+            stage_name: "stage_name",
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/questions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.askFactoryLineRunQuestion({
+            run_id: "run_id",
+            body: {
+                questions: [
+                    {
+                        id: "id",
+                        kind: "single_choice",
+                        options: [
+                            {
+                                id: "id",
+                                label: "label",
+                            },
+                        ],
+                        prompt: "prompt",
+                    },
+                ],
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("ask_factory_line_run_question (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {
+            questions: [
+                {
+                    id: "x",
+                    kind: "single_choice",
+                    options: [
+                        { id: "x", label: "x" },
+                        { id: "x", label: "x" },
+                    ],
+                    prompt: "x",
+                },
+                {
+                    id: "x",
+                    kind: "single_choice",
+                    options: [
+                        { id: "x", label: "x" },
+                        { id: "x", label: "x" },
+                    ],
+                    prompt: "x",
+                },
+            ],
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/questions")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.askFactoryLineRunQuestion({
+                run_id: "run_id",
+                body: {
+                    questions: [
+                        {
+                            id: "x",
+                            kind: "single_choice",
+                            options: [
+                                {
+                                    id: "x",
+                                    label: "x",
+                                },
+                                {
+                                    id: "x",
+                                    label: "x",
+                                },
+                            ],
+                            prompt: "x",
+                        },
+                        {
+                            id: "x",
+                            kind: "single_choice",
+                            options: [
+                                {
+                                    id: "x",
+                                    label: "x",
+                                },
+                                {
+                                    id: "x",
+                                    label: "x",
+                                },
+                            ],
+                            prompt: "x",
+                        },
+                    ],
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("dismiss_factory_line_run_question (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            answer: "answer",
+            answer_message: {
+                at: "2024-01-15T09:30:00Z",
+                attachments: [
+                    {
+                        knowledge_id: "knowledge_id",
+                        mime: "mime",
+                        name: "name",
+                        size: 1,
+                        slug: "slug",
+                        version_id: "version_id",
+                        version_number: 1,
+                    },
+                ],
+                author: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                channel: "web",
+                client_message_id: "client_message_id",
+                id: "id",
+                kind: "user_message",
+                mcp: [{ key: "key", url: "url" }],
+                recipient: { kind: "manager", stage_ref: { stage_name: "stage_name" } },
+                relayed_for: { display_name: "display_name", kind: "user", user_id: "user_id" },
+                reply_to_item_id: "reply_to_item_id",
+                skills: ["skills"],
+                source_chat_factory_key: "source_chat_factory_key",
+                source_chat_id: "source_chat_id",
+                text: "text",
+                workflow_run_id: "workflow_run_id",
+            },
+            answered: true,
+            answers: { key: "value" },
+            at: "2024-01-15T09:30:00Z",
+            briefing: "briefing",
+            dismissed: true,
+            id: "id",
+            kind: "question",
+            other: { key: "value" },
+            questions: [
+                { id: "id", kind: "text", options: [{ id: "id", label: "label" }], prompt: "prompt", required: true },
+            ],
+            raw_text: "raw_text",
+            stage_name: "stage_name",
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/questions/question_id/dismiss")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.dismissFactoryLineRunQuestion({
+            run_id: "run_id",
+            question_id: "question_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("dismiss_factory_line_run_question (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/questions/question_id/dismiss")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.dismissFactoryLineRunQuestion({
+                run_id: "run_id",
+                question_id: "question_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("retry_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/retry")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.retryFactoryLineRun({
+            run_id: "run_id",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("retry_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/retry")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.retryFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("retry_factory_line_run (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/retry")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.retryFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("retry_factory_line_run (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/retry")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.retryFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("retry_factory_line_run (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/retry")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.retryFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("steer_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/steer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.steerFactoryLineRun({
+            run_id: "run_id",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("steer_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/steer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.steerFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("steer_factory_line_run (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/steer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.steerFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("steer_factory_line_run (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/steer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.steerFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("steer_factory_line_run (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/steer")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.steerFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("stop_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/stop")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.stopFactoryLineRun({
+            run_id: "run_id",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("stop_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/stop")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.stopFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("stop_factory_line_run (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/stop")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.stopFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("stop_factory_line_run (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/stop")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.stopFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("stop_factory_line_run (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/stop")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.stopFactoryLineRun({
+                run_id: "run_id",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("post_factory_line_run_surface (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {
+            label: "label",
+            sandbox: { name: "name", region: "region" },
+            target: { kind: "knowledge", slug: "slug" },
+        };
+        const rawResponseBody = {
+            created_at: "2024-01-15T09:30:00Z",
+            event_type: "surface_opened",
+            id: "id",
+            payload: {
+                label: "label",
+                sandbox: { name: "name", region: "region" },
+                stage_name: "stage_name",
+                stage_visit_id: "stage_visit_id",
+                target: { kind: "knowledge", slug: "slug" },
+            },
+            sequence: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/surfaces")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.postFactoryLineRunSurface({
+            run_id: "run_id",
+            body: {
+                label: "label",
+                sandbox: {
+                    name: "name",
+                    region: "region",
+                },
+                target: {
+                    kind: "knowledge",
+                    slug: "slug",
+                },
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("post_factory_line_run_surface (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {
+            label: "x",
+            sandbox: { name: "x", region: "x" },
+            target: { kind: "knowledge", slug: "x" },
+        };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/surfaces")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.postFactoryLineRunSurface({
+                run_id: "run_id",
+                body: {
+                    label: "x",
+                    sandbox: {
+                        name: "x",
+                        region: "x",
+                    },
+                    target: {
+                        kind: "knowledge",
+                        slug: "x",
+                    },
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_factory_lines (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    category: "category",
+                    created_at: "2024-01-15T09:30:00Z",
+                    description: "description",
+                    factory_id: "factory_id",
+                    factory_name: "factory_name",
+                    id: "id",
+                    latest_version: {
+                        content_hash: "content_hash",
+                        deployed_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        manifest: { line: { name: "name" }, stages: [{ id: "id" }] },
+                        version_number: 1,
+                    },
+                    latest_version_number: 1,
+                    name: "name",
+                    resolved_stages: [{ id: "id" }],
+                    run_as: { display_name: "display_name", id: "id" },
+                    stage_count: 1,
+                    status: "status",
+                    trigger_type: "trigger_type",
+                    triggers: [{ type: "event", event: "islo.line_run.started" }],
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server.mockEndpoint().get("/factory/lines").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
+
+        const response = await client.factory.listFactoryLines();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_lines (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server.mockEndpoint().get("/factory/lines").respondWith().statusCode(422).jsonBody(rawResponseBody).build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLines();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("get_factory_line (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            category: "category",
+            created_at: "2024-01-15T09:30:00Z",
+            description: "description",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            id: "id",
+            latest_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                input_params: [{ name: "name", type: "string" }],
+                manifest: {
+                    line: { name: "name" },
+                    manager: { agent: "agent" },
+                    required_machine_level: "source",
+                    run_as: "run_as",
+                    stages: [{ id: "id" }],
+                    transitions: [
+                        { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
+                    ],
+                    trigger: { type: "event", event: "islo.line_run.started" },
+                    triggers: [{ type: "event", event: "islo.line_run.started" }],
+                },
+                version_number: 1,
+            },
+            latest_version_number: 1,
+            name: "name",
+            resolved_stages: [
+                {
+                    agent: "agent",
+                    agent_model: "agent_model",
+                    agent_role: "agent_role",
+                    description: "description",
+                    harness: "codex",
+                    id: "id",
+                    job: "job",
+                    kind: "agent",
+                    params: [{ name: "name", type: "string" }],
+                    runtime: "runtime",
+                },
+            ],
+            run_as: { display_name: "display_name", id: "id" },
+            stage_count: 1,
+            status: "status",
+            trigger_type: "trigger_type",
+            triggers: [
+                {
+                    type: "event",
+                    event: "islo.line_run.started",
+                    filters: [{ op: "all", conditions: [] }],
+                    id: "id",
+                    lines: ["lines"],
+                    outputs: { key: { path: "path", type: "trigger_path" } },
+                    selector: { key: "value" },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.getFactoryLine({
+            name: "name",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_factory_line (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.getFactoryLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("delete_factory_line (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        server.mockEndpoint().delete("/factory/lines/name").respondWith().statusCode(200).build();
+
+        const response = await client.factory.deleteFactoryLine({
+            name: "name",
+        });
+        expect(response).toEqual(undefined);
+    });
+
+    test("delete_factory_line (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/lines/name")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deleteFactoryLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("delete_factory_line (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/lines/name")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deleteFactoryLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("delete_factory_line (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/lines/name")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deleteFactoryLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("delete_factory_line (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/factory/lines/name")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deleteFactoryLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.BadGatewayError);
+    });
+
+    test("update_factory_line (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            category: "category",
+            created_at: "2024-01-15T09:30:00Z",
+            description: "description",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            id: "id",
+            latest_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                input_params: [{ name: "name", type: "string" }],
+                manifest: {
+                    line: { name: "name" },
+                    manager: { agent: "agent" },
+                    required_machine_level: "source",
+                    run_as: "run_as",
+                    stages: [{ id: "id" }],
+                    transitions: [
+                        { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
+                    ],
+                    trigger: { type: "event", event: "islo.line_run.started" },
+                    triggers: [{ type: "event", event: "islo.line_run.started" }],
+                },
+                version_number: 1,
+            },
+            latest_version_number: 1,
+            name: "name",
+            resolved_stages: [
+                {
+                    agent: "agent",
+                    agent_model: "agent_model",
+                    agent_role: "agent_role",
+                    description: "description",
+                    harness: "codex",
+                    id: "id",
+                    job: "job",
+                    kind: "agent",
+                    params: [{ name: "name", type: "string" }],
+                    runtime: "runtime",
+                },
+            ],
+            run_as: { display_name: "display_name", id: "id" },
+            stage_count: 1,
+            status: "status",
+            trigger_type: "trigger_type",
+            triggers: [
+                {
+                    type: "event",
+                    event: "islo.line_run.started",
+                    filters: [{ op: "all", conditions: [] }],
+                    id: "id",
+                    lines: ["lines"],
+                    outputs: { key: { path: "path", type: "trigger_path" } },
+                    selector: { key: "value" },
+                },
+            ],
+        };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/lines/name")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.updateFactoryLine({
+            name: "name",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("update_factory_line (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/lines/name")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.updateFactoryLine({
+                name: "name",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("update_factory_line (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/lines/name")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.updateFactoryLine({
+                name: "name",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("update_factory_line (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/factory/lines/name")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.updateFactoryLine({
+                name: "name",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("deploy_factory_line (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }] } };
+        const rawResponseBody = {
+            content_hash: "content_hash",
+            deployed_at: "2024-01-15T09:30:00Z",
+            id: "id",
+            input_params: [
+                {
+                    default: { key: "value" },
+                    description: "description",
+                    items: "string",
+                    name: "name",
+                    pattern: "pattern",
+                    prefix: "prefix",
+                    required: true,
+                    type: "string",
+                },
+            ],
+            manifest: {
+                agent: { instructions: { type: "knowledge", slug: "slug" } },
+                limits: { budget_usd: "budget_usd", max_iterations: 1, timeout: 1 },
+                line: { category: "category", description: "description", name: "name", run_name: "run_name" },
+                manager: { agent: "agent", prompt: "prompt" },
+                required_machine_level: "source",
+                run_as: "run_as",
+                stages: [{ id: "id" }],
+                transitions: [
+                    { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
+                ],
+                trigger: {
+                    type: "event",
+                    event: "islo.line_run.started",
+                    filters: [{ op: "all", conditions: [] }],
+                    id: "id",
+                    lines: ["lines"],
+                    outputs: { key: { path: "path", type: "trigger_path" } },
+                    selector: { key: "value" },
+                },
+                triggers: [{ type: "event", event: "islo.line_run.started" }],
+            },
+            version_number: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/deploy")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.deployFactoryLine({
+            name: "name",
+            body: {
+                manifest: {
+                    line: {
+                        name: "name",
+                    },
+                    stages: [
+                        {
+                            id: "id",
+                        },
+                    ],
+                },
+            },
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("deploy_factory_line (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }, { id: "id" }] } };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/deploy")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deployFactoryLine({
+                name: "name",
+                body: {
+                    manifest: {
+                        line: {
+                            name: "name",
+                        },
+                        stages: [
+                            {
+                                id: "id",
+                            },
+                            {
+                                id: "id",
+                            },
+                        ],
+                    },
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("deploy_factory_line (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }, { id: "id" }] } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/deploy")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.deployFactoryLine({
+                name: "name",
+                body: {
+                    manifest: {
+                        line: {
+                            name: "name",
+                        },
+                        stages: [
+                            {
+                                id: "id",
+                            },
+                            {
+                                id: "id",
+                            },
+                        ],
+                    },
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_factory_line_runs_for_line (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    artifact_count: 1,
+                    artifacts: [{}],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    error_message: "error_message",
+                    factory_id: "factory_id",
+                    factory_name: "factory_name",
+                    id: "id",
+                    inference_cost_cents: 1,
+                    line_name: "line_name",
+                    line_version_id: "line_version_id",
+                    manager_turns: [{ state: "state", workflow_run_id: "workflow_run_id" }],
+                    name: "name",
+                    open_question: {
+                        asked_at: "2024-01-15T09:30:00Z",
+                        id: "id",
+                        questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                    },
+                    owners: [{ provider: "provider", role: "coordinator" }],
+                    region: "region",
+                    run_as: { display_name: "display_name", id: "id" },
+                    run_params: { key: "value" },
+                    stages: [{ iteration: 1, stage_name: "stage_name", stage_order: 1, status: "status" }],
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    stop: { stopped_at: "2024-01-15T09:30:00Z" },
+                    total_cost_cents: 1,
+                    trigger: { source: "source" },
+                    triggered_by_actor: { type: "user" },
+                    waiting_for_answer: true,
+                    waiting_machine: { name: "name", reason: "waiting_for_machine", waiting_since: "waiting_since" },
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name/runs")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.listFactoryLineRunsForLine({
+            name: "name",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_line_runs_for_line (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name/runs")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineRunsForLine({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("trigger_factory_line_run (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            active_seconds: 1.1,
+            artifact_count: 1,
+            artifacts: [
+                { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
+            ],
+            budget_used_usd: "budget_used_usd",
+            chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
+            completed_at: "2024-01-15T09:30:00Z",
+            compute_cost_cents: 1,
+            cost_rated_at: "2024-01-15T09:30:00Z",
+            created_at: "2024-01-15T09:30:00Z",
+            error_message: "error_message",
+            factory_id: "factory_id",
+            factory_name: "factory_name",
+            failure: {
+                code: "manifest_no_stages",
+                domain: "platform",
+                error_code: "error_code",
+                error_details: { key: "value" },
+                error_message: "error_message",
+                failure_class: "failure_class",
+                stage_name: "stage_name",
+                stage_step: "stage_step",
+                task_name: "task_name",
+            },
+            id: "id",
+            inference_cost_cents: 1,
+            iteration_count: 1,
+            limits: { key: "value" },
+            line_name: "line_name",
+            line_version: {
+                content_hash: "content_hash",
+                deployed_at: "2024-01-15T09:30:00Z",
+                id: "id",
+                manifest: { key: "value" },
+                version_number: 1,
+            },
+            line_version_id: "line_version_id",
+            name: "name",
+            open_question: {
+                actor: { key: "value" },
+                asked_at: "2024-01-15T09:30:00Z",
+                briefing: "briefing",
+                id: "id",
+                questions: [{ id: "id", kind: "text", prompt: "prompt" }],
+                stage_name: "stage_name",
+            },
+            park_kind: "park_kind",
+            parked_at: "2024-01-15T09:30:00Z",
+            quota_parked_seconds: 1,
+            quota_reset_at: "2024-01-15T09:30:00Z",
+            quota_retry_at: "2024-01-15T09:30:00Z",
+            region: "region",
+            result_payload: { key: "value" },
+            retry: { stage_name: "stage_name", stage_names: ["stage_names"] },
+            run_as: { display_name: "display_name", id: "id" },
+            run_params: { key: "value" },
+            stages: [
+                {
+                    agent: "agent",
+                    artifact_count: 1,
+                    artifacts: [{ key: "value" }],
+                    completed_at: "2024-01-15T09:30:00Z",
+                    compute_cost_cents: 1,
+                    cost_rated_at: "2024-01-15T09:30:00Z",
+                    harness: "harness",
+                    inference_cost_cents: 1,
+                    input_payload: { key: "value" },
+                    iteration: 1,
+                    job: "job",
+                    job_run_id: "job_run_id",
+                    job_version_id: "job_version_id",
+                    kind: "agent",
+                    outcome: "outcome",
+                    result_payload: { key: "value" },
+                    stage_name: "stage_name",
+                    stage_order: 1,
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    total_cost_cents: 1,
+                },
+            ],
+            started_at: "2024-01-15T09:30:00Z",
+            status: "status",
+            stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            subscription_sessions: [
+                {
+                    connection_id: "connection_id",
+                    harness: "harness",
+                    job_run_id: "job_run_id",
+                    session_id: "session_id",
+                    session_name: "session_name",
+                },
+            ],
+            subscription_usage: {
+                cache_read_tokens: 1,
+                cache_write_tokens: 1,
+                credit_turns: 1,
+                incomplete_turns: 1,
+                input_tokens: 1,
+                output_tokens: 1,
+                overage_turns: 1,
+                plan_turns: 1,
+                unclassified_turns: 1,
+                value_not_charged_cents: 1,
+            },
+            subscription_window_timeline: [
+                {
+                    actor: { key: "value" },
+                    event: "event",
+                    job_run_id: "job_run_id",
+                    model_call: true,
+                    observation_id: "observation_id",
+                    observed_at: "2024-01-15T09:30:00Z",
+                    snapshot: { key: "value" },
+                    subscription_id: "subscription_id",
+                },
+            ],
+            total_cost_cents: 1,
+            trigger: {
+                delivery_id: "delivery_id",
+                event_name: "event_name",
+                id: "id",
+                payload: { key: "value" },
+                provider: "provider",
+                source: "source",
+                source_run_id: "source_run_id",
+                source_run_name: "source_run_name",
+            },
+            triggered_by_actor: { display_name: "display_name", id: "id", type: "user" },
+            usage_reset_at: "2024-01-15T09:30:00Z",
+            waiting_for_answer: true,
+            waiting_machine: {
+                build_run_id: "build_run_id",
+                build_started_at: "build_started_at",
+                build_status: "build_status",
+                name: "name",
+                published_level: "source",
+                reason: "waiting_for_machine",
+                released_at: "released_at",
+                required_level: "source",
+                wait_seconds: 1.1,
+                waiting_since: "waiting_since",
+            },
+            workflow_run_id: "workflow_run_id",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/runs")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.triggerFactoryLineRun({
+            name: "name",
+            body: {},
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("trigger_factory_line_run (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/runs")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.triggerFactoryLineRun({
+                name: "name",
+                body: {},
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
     test("get_factory_line_schedule (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
-        const rawResponseBody = { cron: "cron", timezone: "timezone", enabled: true, schedule_generation: 1 };
+        const rawResponseBody = {
+            cron: "cron",
+            enabled: true,
+            inputs: { key: "value" },
+            schedule_generation: 1,
+            timezone: "timezone",
+        };
 
         server
             .mockEndpoint()
@@ -1267,6 +3614,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1292,10 +3640,17 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { cron: "cron" };
-        const rawResponseBody = { cron: "cron", timezone: "timezone", enabled: true, schedule_generation: 1 };
+        const rawResponseBody = {
+            cron: "cron",
+            enabled: true,
+            inputs: { key: "value" },
+            schedule_generation: 1,
+            timezone: "timezone",
+        };
 
         server
             .mockEndpoint()
@@ -1308,7 +3663,9 @@ describe("FactoryClient", () => {
 
         const response = await client.factory.upsertFactoryLineSchedule({
             name: "name",
-            cron: "cron",
+            body: {
+                cron: "cron",
+            },
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -1318,6 +3675,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { cron: "cron" };
@@ -1335,7 +3693,9 @@ describe("FactoryClient", () => {
         await expect(async () => {
             return await client.factory.upsertFactoryLineSchedule({
                 name: "name",
-                cron: "cron",
+                body: {
+                    cron: "cron",
+                },
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
@@ -1345,6 +3705,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1361,6 +3722,7 @@ describe("FactoryClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1376,6 +3738,190 @@ describe("FactoryClient", () => {
 
         await expect(async () => {
             return await client.factory.deleteFactoryLineSchedule({
+                name: "name",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("validate_factory_line_manifest (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }] } };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/validate")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .build();
+
+        const response = await client.factory.validateFactoryLineManifest({
+            name: "name",
+            body: {
+                manifest: {
+                    line: {
+                        name: "name",
+                    },
+                    stages: [
+                        {
+                            id: "id",
+                        },
+                    ],
+                },
+            },
+        });
+        expect(response).toEqual(undefined);
+    });
+
+    test("validate_factory_line_manifest (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }, { id: "id" }] } };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/validate")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.validateFactoryLineManifest({
+                name: "name",
+                body: {
+                    manifest: {
+                        line: {
+                            name: "name",
+                        },
+                        stages: [
+                            {
+                                id: "id",
+                            },
+                            {
+                                id: "id",
+                            },
+                        ],
+                    },
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("validate_factory_line_manifest (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { manifest: { line: { name: "name" }, stages: [{ id: "id" }, { id: "id" }] } };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/lines/name/validate")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.validateFactoryLineManifest({
+                name: "name",
+                body: {
+                    manifest: {
+                        line: {
+                            name: "name",
+                        },
+                        stages: [
+                            {
+                                id: "id",
+                            },
+                            {
+                                id: "id",
+                            },
+                        ],
+                    },
+                },
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_factory_line_versions (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    content_hash: "content_hash",
+                    deployed_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    input_params: [{ name: "name", type: "string" }],
+                    manifest: { line: { name: "name" }, stages: [{ id: "id" }] },
+                    version_number: 1,
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name/versions")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.listFactoryLineVersions({
+            name: "name",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_factory_line_versions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/factory/lines/name/versions")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.listFactoryLineVersions({
                 name: "name",
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);

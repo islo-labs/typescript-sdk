@@ -1,5 +1,11 @@
 export type { CustomServiceCreateRequest } from "./CustomServiceCreateRequest.js";
+export type { DisconnectAtlassianForgeSiteRequest } from "./DisconnectAtlassianForgeSiteRequest.js";
 export type { DisconnectCustomIntegrationRequest } from "./DisconnectCustomIntegrationRequest.js";
 export type { DisconnectIntegrationRequest } from "./DisconnectIntegrationRequest.js";
 export type { GetIntegrationStatusRequest } from "./GetIntegrationStatusRequest.js";
+export type { GetIntegrationTriggerEventRequest } from "./GetIntegrationTriggerEventRequest.js";
 export type { GetIntegrationTriggerRequest } from "./GetIntegrationTriggerRequest.js";
+export type { ListAtlassianForgeSitesRequest } from "./ListAtlassianForgeSitesRequest.js";
+export type { ListGitlabProjectsRequest } from "./ListGitlabProjectsRequest.js";
+export type { ListIntegrationTriggerEventsRequest } from "./ListIntegrationTriggerEventsRequest.js";
+export type { ManagerFactoryTargetUpdate } from "./ManagerFactoryTargetUpdate.js";

@@ -2,4 +2,5 @@
 
 export interface LineRunRetryAction {
     stage_name: string;
+    stage_names: string[];
 }

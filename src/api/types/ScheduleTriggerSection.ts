@@ -2,5 +2,7 @@
 
 export interface ScheduleTriggerSection {
     cron: string;
+    id?: string | undefined;
+    inputs?: Record<string, unknown> | undefined;
     timezone?: string | undefined;
 }

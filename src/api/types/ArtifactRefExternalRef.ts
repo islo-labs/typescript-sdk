@@ -3,11 +3,13 @@
 import type * as IsloApi from "../index.js";
 
 /**
- * Stable provider-specific identity
+ * Stable stored identity; normalized external claims use their URL
  */
 export type ArtifactRefExternalRef =
     | IsloApi.ArtifactRefExternalRef.Github
+    | IsloApi.ArtifactRefExternalRef.Gitlab
     | IsloApi.ArtifactRefExternalRef.Islo
+    | IsloApi.ArtifactRefExternalRef.Jira
     | IsloApi.ArtifactRefExternalRef.Linear
     | IsloApi.ArtifactRefExternalRef.Slack
     | IsloApi.ArtifactRefExternalRef.Url;
@@ -17,8 +19,16 @@ export namespace ArtifactRefExternalRef {
         provider: "github";
     }
 
+    export interface Gitlab extends IsloApi.GitLabExternalRef {
+        provider: "gitlab";
+    }
+
     export interface Islo extends IsloApi.IsloKnowledgeItemExternalRef {
         provider: "islo";
+    }
+
+    export interface Jira extends IsloApi.JiraExternalRef {
+        provider: "jira";
     }
 
     export interface Linear extends IsloApi.LinearExternalRef {

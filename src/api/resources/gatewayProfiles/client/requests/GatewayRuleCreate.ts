@@ -11,13 +11,23 @@ import type * as IsloApi from "../../../../index.js";
  */
 export interface GatewayRuleCreate {
     profile_id: string;
-    host_pattern: string;
-    path_pattern?: string | null;
-    methods?: string[] | null;
-    rate_limit_rpm?: number | null;
+    acknowledge_tls_passthrough?: boolean;
+    action?: IsloApi.GatewayAction;
     auth_strategy?: IsloApi.AuthStrategySchema | null;
     content_filter?: IsloApi.GatewayRuleCreateContentFilter | null;
+    host_pattern: string;
+    methods?: string[] | null;
+    path_pattern?: string | null;
     priority?: number;
-    action?: IsloApi.GatewayAction;
     provider_key?: string | null;
+    rate_limit_rpm?: number | null;
+    tls_mode?: GatewayRuleCreate.TlsMode;
+}
+
+export namespace GatewayRuleCreate {
+    export const TlsMode = {
+        Inspect: "inspect",
+        Passthrough: "passthrough",
+    } as const;
+    export type TlsMode = (typeof TlsMode)[keyof typeof TlsMode];
 }

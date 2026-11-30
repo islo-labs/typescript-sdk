@@ -4,7 +4,15 @@ import type * as IsloApi from "../../../../index.js";
 
 /**
  * @example
- *     {}
+ *     {
+ *         image: "ghcr.io/islo-labs/islo-runner:latest",
+ *         lifecycle: {
+ *             auto_resume: "on_activity",
+ *             delete_after: 86400,
+ *             pause_after_idle: 600
+ *         },
+ *         name: "preview-env"
+ *     }
  */
 export interface CreateSandboxRequest {
     cache_key?: string | null;

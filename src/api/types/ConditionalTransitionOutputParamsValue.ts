@@ -3,11 +3,16 @@
 import type * as IsloApi from "../index.js";
 
 export type ConditionalTransitionOutputParamsValue =
+    | IsloApi.ConditionalTransitionOutputParamsValue.Failure
     | IsloApi.ConditionalTransitionOutputParamsValue.Input
     | IsloApi.ConditionalTransitionOutputParamsValue.Literal
     | IsloApi.ConditionalTransitionOutputParamsValue.Output;
 
 export namespace ConditionalTransitionOutputParamsValue {
+    export interface Failure extends IsloApi.StageFailureBinding {
+        type: "failure";
+    }
+
     export interface Input extends IsloApi.InputBinding {
         type: "input";
     }

@@ -14,4 +14,6 @@ export namespace EnvironmentCreateEntriesItem {
     export interface Variable extends IsloApi.EnvironmentVariableInput {
         kind: "variable";
     }
+
+    export type Response = IsloApi.EnvironmentCreateEntriesItem.Secret | IsloApi.EnvironmentCreateEntriesItem.Variable;
 }

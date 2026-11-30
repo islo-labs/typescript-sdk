@@ -19,6 +19,7 @@ export const ErrorCode = {
     CacheConflict: "CACHE_CONFLICT",
     BillingNotAllowed: "BILLING_NOT_ALLOWED",
     TenantSuspended: "TENANT_SUSPENDED",
+    TenantDeleted: "TENANT_DELETED",
     RateLimited: "RATE_LIMITED",
     Timeout: "TIMEOUT",
     Gone: "GONE",

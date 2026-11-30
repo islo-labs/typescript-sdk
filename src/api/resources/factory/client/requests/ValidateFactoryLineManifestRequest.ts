@@ -11,17 +11,8 @@ import type * as IsloApi from "../../../../index.js";
  *                 line: {
  *                     name: "name"
  *                 },
- *                 trigger: {
- *                     type: "integration_trigger",
- *                     provider: "provider",
- *                     name: "name",
- *                     selector: {
- *                         provider: "github"
- *                     }
- *                 },
  *                 stages: [{
- *                         id: "id",
- *                         job: "job"
+ *                         id: "id"
  *                     }]
  *             }
  *         }

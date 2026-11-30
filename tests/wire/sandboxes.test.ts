@@ -10,6 +10,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -46,6 +47,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -63,21 +65,26 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = {};
+        const rawRequestBody = {
+            image: "ghcr.io/islo-labs/islo-runner:latest",
+            lifecycle: { auto_resume: "on_activity", delete_after: 86400, pause_after_idle: 600 },
+            name: "preview-env",
+        };
         const rawResponseBody = {
-            created_at: "created_at",
+            created_at: "2026-10-30T12:00:00Z",
             created_by: "created_by",
             creation_phase: "creation_phase",
             deleted_at: "deleted_at",
-            id: "id",
-            image: "image",
+            id: "sbx_1234567890",
+            image: "ghcr.io/islo-labs/islo-runner:latest",
             lifecycle: { auto_resume: "never", delete_after: 1000000, pause_after: 1000000, pause_after_idle: 1000000 },
-            name: "name",
+            name: "preview-env",
             setup_steps: [{ name: "name", status: "status", stderr: "stderr", stdout: "stdout" }],
             spec: { disk_gb: 1, memory_mb: 1, vcpus: 1 },
-            status: "status",
+            status: "running",
             workdir: "workdir",
         };
 
@@ -90,7 +97,15 @@ describe("SandboxesClient", () => {
             .jsonBody(rawResponseBody)
             .build();
 
-        const response = await client.sandboxes.createSandbox();
+        const response = await client.sandboxes.createSandbox({
+            image: "ghcr.io/islo-labs/islo-runner:latest",
+            lifecycle: {
+                auto_resume: "on_activity",
+                delete_after: 86400,
+                pause_after_idle: 600,
+            },
+            name: "preview-env",
+        });
         expect(response).toEqual(rawResponseBody);
     });
 
@@ -99,6 +114,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = {};
@@ -123,6 +139,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = {};
@@ -147,6 +164,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = {};
@@ -171,6 +189,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = {};
@@ -195,6 +214,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -232,6 +252,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -257,6 +278,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -282,34 +304,35 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
-            created_at: "created_at",
+            created_at: "2026-10-30T12:00:00Z",
             created_by: "created_by",
             creation_phase: "creation_phase",
             deleted_at: "deleted_at",
-            id: "id",
-            image: "image",
+            id: "sbx_1234567890",
+            image: "ghcr.io/islo-labs/islo-runner:latest",
             lifecycle: { auto_resume: "never", delete_after: 1000000, pause_after: 1000000, pause_after_idle: 1000000 },
-            name: "name",
+            name: "preview-env",
             setup_steps: [{ name: "name", status: "status", stderr: "stderr", stdout: "stdout" }],
             spec: { disk_gb: 1, memory_mb: 1, vcpus: 1 },
-            status: "status",
+            status: "running",
             workdir: "workdir",
         };
 
         server
             .mockEndpoint()
-            .get("/sandboxes/sandbox_name")
+            .get("/sandboxes/preview-env")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.sandboxes.getSandbox({
-            sandbox_name: "sandbox_name",
+            sandbox_name: "preview-env",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -319,6 +342,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -344,6 +368,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -369,6 +394,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -385,6 +411,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -410,6 +437,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -435,6 +463,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -451,6 +480,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -476,6 +506,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -501,10 +532,11 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { command: ["command"] };
-        const rawResponseBody = { exec_id: "exec_id", sandbox_id: "sandbox_id", status: "status" };
+        const rawRequestBody = { command: ["sh", "-lc", "pwd"], workdir: "/tmp" };
+        const rawResponseBody = { exec_id: "exec_1234567890", sandbox_id: "sbx_1234567890", status: "running" };
 
         server
             .mockEndpoint()
@@ -518,7 +550,8 @@ describe("SandboxesClient", () => {
         const response = await client.sandboxes.execInSandbox({
             sandbox_name: "sandbox_name",
             body: {
-                command: ["command"],
+                command: ["sh", "-lc", "pwd"],
+                workdir: "/tmp",
             },
         });
         expect(response).toEqual(rawResponseBody);
@@ -529,6 +562,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -558,6 +592,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -587,6 +622,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -616,6 +652,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command"] };
@@ -642,6 +679,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -671,6 +709,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -700,6 +739,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { command: ["command", "command"] };
@@ -729,6 +769,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -761,6 +802,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -787,6 +829,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -813,6 +856,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -839,6 +883,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -856,6 +901,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -882,6 +928,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -908,6 +955,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -945,6 +993,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -970,6 +1019,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -995,6 +1045,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1020,6 +1071,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1057,6 +1109,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1082,6 +1135,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1107,6 +1161,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1132,6 +1187,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1157,6 +1213,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1182,6 +1239,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1206,6 +1264,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1231,6 +1290,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1256,6 +1316,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { name: "name" };
@@ -1282,6 +1343,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { name: "name" };
@@ -1309,6 +1371,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { name: "name" };
@@ -1336,6 +1399,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1353,6 +1417,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1379,6 +1444,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1405,6 +1471,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1421,6 +1488,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1446,6 +1514,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -1471,6 +1540,7 @@ describe("SandboxesClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 

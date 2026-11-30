@@ -4,6 +4,7 @@ import type * as IsloApi from "../index.js";
 
 export type ComputeEventDetailResponseResult =
     | IsloApi.ComputeEventDetailResponseResult.Agent
+    | IsloApi.ComputeEventDetailResponseResult.Decision
     | IsloApi.ComputeEventDetailResponseResult.Empty
     | IsloApi.ComputeEventDetailResponseResult.Exec
     | IsloApi.ComputeEventDetailResponseResult.Sandbox
@@ -12,6 +13,10 @@ export type ComputeEventDetailResponseResult =
 export namespace ComputeEventDetailResponseResult {
     export interface Agent extends IsloApi.AgentResult {
         type: "agent";
+    }
+
+    export interface Decision extends IsloApi.DecisionResult {
+        type: "decision";
     }
 
     export interface Empty extends IsloApi.EmptyResult {
