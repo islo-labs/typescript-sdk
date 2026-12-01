@@ -3,11 +3,16 @@
 import type * as IsloApi from "../index.js";
 
 export type AgenticTransitionOptionParamsValue =
+    | IsloApi.AgenticTransitionOptionParamsValue.Failure
     | IsloApi.AgenticTransitionOptionParamsValue.Input
     | IsloApi.AgenticTransitionOptionParamsValue.Literal
     | IsloApi.AgenticTransitionOptionParamsValue.Output;
 
 export namespace AgenticTransitionOptionParamsValue {
+    export interface Failure extends IsloApi.StageFailureBinding {
+        type: "failure";
+    }
+
     export interface Input extends IsloApi.InputBinding {
         type: "input";
     }

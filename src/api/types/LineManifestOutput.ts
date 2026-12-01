@@ -6,10 +6,24 @@ import type * as IsloApi from "../index.js";
  * Full line.toml manifest (TOML or JSON authoring; stored as JSON).
  */
 export interface LineManifestOutput {
-    line: IsloApi.LineSection;
-    trigger: IsloApi.LineManifestOutputTrigger;
-    stages: IsloApi.LineStage[];
-    transitions?: IsloApi.LineManifestOutputTransitionsItem[] | undefined;
     agent?: (IsloApi.LineAgentConfig | null) | undefined;
     limits?: IsloApi.LineLimitsOutput | undefined;
+    line: IsloApi.LineSection;
+    manager?: (IsloApi.LineManagerConfig | null) | undefined;
+    required_machine_level?: (LineManifestOutput.RequiredMachineLevel | null) | undefined;
+    /** Member UUID for automatic runs; omitted means tenant context. Only an authenticated member may select themselves. Manual human runs use the initiating member. */
+    run_as?: (string | null) | undefined;
+    stages: IsloApi.LineStage[];
+    transitions?: IsloApi.LineManifestOutputTransitionsItem[] | undefined;
+    trigger?: (IsloApi.LineManifestOutputTrigger | null) | undefined;
+    triggers?: (IsloApi.LineManifestOutputTriggersItem[] | null) | undefined;
+}
+
+export namespace LineManifestOutput {
+    export const RequiredMachineLevel = {
+        Source: "source",
+        Build: "build",
+        Verify: "verify",
+    } as const;
+    export type RequiredMachineLevel = (typeof RequiredMachineLevel)[keyof typeof RequiredMachineLevel];
 }

@@ -10,10 +10,16 @@ describe("CreditsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
-        const rawResponseBody = { balance_cents: 2500, currency: "USD" };
+        const rawResponseBody = {
+            balance_cents: 2500,
+            blocked: { reason: "no_credits", resets_at: "2024-01-15T09:30:00Z", window: "weekly" },
+            currency: "USD",
+            limit_resets: [{ available: 1, token: "token", window: "weekly" }],
+        };
 
         server.mockEndpoint().get("/credits/balance").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
 
@@ -26,6 +32,7 @@ describe("CreditsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 

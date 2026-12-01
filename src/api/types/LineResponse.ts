@@ -3,15 +3,19 @@
 import type * as IsloApi from "../index.js";
 
 export interface LineResponse {
-    id: string;
-    name: string;
-    description: string | null;
-    status: string;
     category?: (string | null) | undefined;
-    stage_count?: number | undefined;
-    trigger_type?: (string | null) | undefined;
-    latest_version_number: number | null;
-    resolved_stages?: IsloApi.ResolvedStage[] | undefined;
     created_at: string;
+    description: string | null;
+    factory_id?: (string | null) | undefined;
+    factory_name?: (string | null) | undefined;
+    id: string;
     latest_version: IsloApi.LineVersionResponse | null;
+    latest_version_number: number | null;
+    name: string;
+    resolved_stages?: IsloApi.ResolvedStage[] | undefined;
+    run_as?: (IsloApi.UserRef | null) | undefined;
+    stage_count?: number | undefined;
+    status: string;
+    trigger_type?: (string | null) | undefined;
+    triggers?: IsloApi.LineResponseTriggersItem[] | undefined;
 }

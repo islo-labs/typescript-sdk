@@ -8,5 +8,7 @@ export const KnowledgeLevel = {
     Image: "image",
     Video: "video",
     Audio: "audio",
+    Html: "html",
+    Document: "document",
 } as const;
 export type KnowledgeLevel = (typeof KnowledgeLevel)[keyof typeof KnowledgeLevel];

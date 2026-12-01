@@ -3,9 +3,11 @@
 import type * as IsloApi from "../index.js";
 
 export interface IntegrationTriggerSectionOutput {
-    provider: string;
-    name: string;
-    selector: IsloApi.IntegrationTriggerSectionOutputSelector;
     filters?: IsloApi.LineConditionOutput[] | undefined;
+    id?: string | undefined;
+    name: string;
+    origin_param?: (string | null) | undefined;
     outputs?: Record<string, IsloApi.TriggerPathBinding> | undefined;
+    provider: string;
+    selector: IsloApi.IntegrationTriggerSectionOutputSelector;
 }

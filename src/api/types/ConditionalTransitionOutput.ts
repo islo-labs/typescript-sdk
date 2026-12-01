@@ -3,11 +3,18 @@
 import type * as IsloApi from "../index.js";
 
 export interface ConditionalTransitionOutput {
+    allowed?: (string[] | null) | undefined;
+    from: ConditionalTransitionOutput.From;
     id: string;
-    from: string;
-    to: string;
-    when: IsloApi.LineConditionOutput;
     label?: (string | null) | undefined;
     max_iterations?: (number | null) | undefined;
     params?: Record<string, IsloApi.ConditionalTransitionOutputParamsValue> | undefined;
+    targets?: Record<string, IsloApi.TransitionTarget> | undefined;
+    to: ConditionalTransitionOutput.To;
+    when: IsloApi.LineConditionOutput;
+}
+
+export namespace ConditionalTransitionOutput {
+    export type From = string | string[];
+    export type To = string | string[] | IsloApi.OutputBinding;
 }

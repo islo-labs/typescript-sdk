@@ -7,7 +7,8 @@ import type * as IsloApi from "../../../../index.js";
  *     {
  *         sandbox_name: "sandbox_name",
  *         body: {
- *             command: ["command"]
+ *             command: ["sh", "-lc", "pwd"],
+ *             workdir: "/tmp"
  *         }
  *     }
  */

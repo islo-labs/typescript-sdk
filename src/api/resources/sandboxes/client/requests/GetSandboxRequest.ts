@@ -3,10 +3,10 @@
 /**
  * @example
  *     {
- *         sandbox_name: "sandbox_name"
+ *         sandbox_name: "preview-env"
  *     }
  */
 export interface GetSandboxRequest {
-    /** Sandbox name */
+    /** Sandbox name, for example `preview-env`. */
     sandbox_name: string;
 }

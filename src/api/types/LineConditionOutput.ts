@@ -10,6 +10,10 @@ export type LineConditionOutput =
     | IsloApi.LineConditionOutput.Eq
     | IsloApi.LineConditionOutput.Exists
     | IsloApi.LineConditionOutput.Falsy
+    | IsloApi.LineConditionOutput.Gt
+    | IsloApi.LineConditionOutput.Gte
+    | IsloApi.LineConditionOutput.Lt
+    | IsloApi.LineConditionOutput.Lte
     | IsloApi.LineConditionOutput.Missing
     | IsloApi.LineConditionOutput.Ne
     | IsloApi.LineConditionOutput.Not
@@ -43,6 +47,22 @@ export namespace LineConditionOutput {
 
     export interface Falsy extends IsloApi.UnaryConditionOutput {
         op: "falsy";
+    }
+
+    export interface Gt extends IsloApi.BinaryConditionOutput {
+        op: "gt";
+    }
+
+    export interface Gte extends IsloApi.BinaryConditionOutput {
+        op: "gte";
+    }
+
+    export interface Lt extends IsloApi.BinaryConditionOutput {
+        op: "lt";
+    }
+
+    export interface Lte extends IsloApi.BinaryConditionOutput {
+        op: "lte";
     }
 
     export interface Missing extends IsloApi.UnaryConditionOutput {

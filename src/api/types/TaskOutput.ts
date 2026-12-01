@@ -4,6 +4,7 @@ import type * as IsloApi from "../index.js";
 
 export interface TaskOutput {
     name: string;
+    params?: Record<string, unknown> | undefined;
     sandbox?: (IsloApi.SandboxConfig | null) | undefined;
     steps: IsloApi.TaskStepOutput[];
 }

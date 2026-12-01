@@ -2,7 +2,7 @@
 
 import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClient.js";
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
-import { mergeHeaders } from "../../../../core/headers.js";
+import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -25,29 +25,560 @@ export class TenantsClient {
     }
 
     /**
+     * @param {IsloApi.ListClaimableIdentitiesTenantsIdentitiesClaimableGetRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.listClaimableIdentities()
+     */
+    public listClaimableIdentities(
+        request: IsloApi.ListClaimableIdentitiesTenantsIdentitiesClaimableGetRequest = {},
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.ListPageClaimableIdentity> {
+        return core.HttpResponsePromise.fromPromise(this.__listClaimableIdentities(request, requestOptions));
+    }
+
+    private async __listClaimableIdentities(
+        request: IsloApi.ListClaimableIdentitiesTenantsIdentitiesClaimableGetRequest = {},
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.ListPageClaimableIdentity>> {
+        const { q, limit, cursor, sort } = request;
+        const _queryParams: Record<string, unknown> = {
+            q,
+            limit,
+            cursor,
+            sort,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                "tenants/identities/claimable",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.ListPageClaimableIdentity, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/tenants/identities/claimable");
+    }
+
+    /**
+     * @param {IsloApi.UnlinkIdentityTenantsIdentitiesIdentityIdDeleteRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.unlinkIdentity({
+     *         identity_id: "identity_id"
+     *     })
+     */
+    public unlinkIdentity(
+        request: IsloApi.UnlinkIdentityTenantsIdentitiesIdentityIdDeleteRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__unlinkIdentity(request, requestOptions));
+    }
+
+    private async __unlinkIdentity(
+        request: IsloApi.UnlinkIdentityTenantsIdentitiesIdentityIdDeleteRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const { identity_id: identityId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/identities/${core.url.encodePathParam(identityId)}`,
+            ),
+            method: "DELETE",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "DELETE",
+            "/tenants/identities/{identity_id}",
+        );
+    }
+
+    /**
+     * @param {IsloApi.ClaimIdentityTenantsIdentitiesIdentityIdClaimPostRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.claimIdentity({
+     *         identity_id: "identity_id"
+     *     })
+     */
+    public claimIdentity(
+        request: IsloApi.ClaimIdentityTenantsIdentitiesIdentityIdClaimPostRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.IdentityPreview> {
+        return core.HttpResponsePromise.fromPromise(this.__claimIdentity(request, requestOptions));
+    }
+
+    private async __claimIdentity(
+        request: IsloApi.ClaimIdentityTenantsIdentitiesIdentityIdClaimPostRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.IdentityPreview>> {
+        const { identity_id: identityId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/identities/${core.url.encodePathParam(identityId)}/claim`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.IdentityPreview, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/tenants/identities/{identity_id}/claim",
+        );
+    }
+
+    /**
+     * @param {IsloApi.PreviewIdentityTenantsIdentitiesIdentityIdPreviewGetRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.previewIdentity({
+     *         identity_id: "identity_id"
+     *     })
+     */
+    public previewIdentity(
+        request: IsloApi.PreviewIdentityTenantsIdentitiesIdentityIdPreviewGetRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.IdentityPreview> {
+        return core.HttpResponsePromise.fromPromise(this.__previewIdentity(request, requestOptions));
+    }
+
+    private async __previewIdentity(
+        request: IsloApi.PreviewIdentityTenantsIdentitiesIdentityIdPreviewGetRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.IdentityPreview>> {
+        const { identity_id: identityId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/identities/${core.url.encodePathParam(identityId)}/preview`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.IdentityPreview, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/tenants/identities/{identity_id}/preview",
+        );
+    }
+
+    /**
+     * @param {IsloApi.ListMyIdentitySuggestionsRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.listMyIdentitySuggestions()
+     */
+    public listMyIdentitySuggestions(
+        request: IsloApi.ListMyIdentitySuggestionsRequest = {},
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.ListPageIdentitySuggestionResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listMyIdentitySuggestions(request, requestOptions));
+    }
+
+    private async __listMyIdentitySuggestions(
+        request: IsloApi.ListMyIdentitySuggestionsRequest = {},
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.ListPageIdentitySuggestionResponse>> {
+        const { limit, cursor, sort } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+            cursor,
+            sort,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                "tenants/identity-suggestions",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as IsloApi.ListPageIdentitySuggestionResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/tenants/identity-suggestions");
+    }
+
+    /**
+     * @param {IsloApi.ConfirmMyIdentitySuggestionRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.confirmMyIdentitySuggestion({
+     *         suggestion_id: "suggestion_id"
+     *     })
+     */
+    public confirmMyIdentitySuggestion(
+        request: IsloApi.ConfirmMyIdentitySuggestionRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.IdentitySuggestionResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__confirmMyIdentitySuggestion(request, requestOptions));
+    }
+
+    private async __confirmMyIdentitySuggestion(
+        request: IsloApi.ConfirmMyIdentitySuggestionRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.IdentitySuggestionResponse>> {
+        const { suggestion_id: suggestionId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/identity-suggestions/${core.url.encodePathParam(suggestionId)}/confirm`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.IdentitySuggestionResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/tenants/identity-suggestions/{suggestion_id}/confirm",
+        );
+    }
+
+    /**
+     * @param {IsloApi.DismissMyIdentitySuggestionRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.dismissMyIdentitySuggestion({
+     *         suggestion_id: "suggestion_id"
+     *     })
+     */
+    public dismissMyIdentitySuggestion(
+        request: IsloApi.DismissMyIdentitySuggestionRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.IdentitySuggestionResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__dismissMyIdentitySuggestion(request, requestOptions));
+    }
+
+    private async __dismissMyIdentitySuggestion(
+        request: IsloApi.DismissMyIdentitySuggestionRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.IdentitySuggestionResponse>> {
+        const { suggestion_id: suggestionId } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/identity-suggestions/${core.url.encodePathParam(suggestionId)}/dismiss`,
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.IdentitySuggestionResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/tenants/identity-suggestions/{suggestion_id}/dismiss",
+        );
+    }
+
+    /**
      * Return the compute regions the authenticated tenant may use, including the API and WebSocket base URLs for each region.
      *
      * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link IsloApi.UnauthorizedError}
      * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
      *
      * @example
      *     await client.tenants.listTenantComputeRegions()
      */
     public listTenantComputeRegions(
         requestOptions?: TenantsClient.RequestOptions,
-    ): core.HttpResponsePromise<IsloApi.TenantRegionsResponse> {
+    ): core.HttpResponsePromise<IsloApi.ListPageComputeRegionResponse> {
         return core.HttpResponsePromise.fromPromise(this.__listTenantComputeRegions(requestOptions));
     }
 
     private async __listTenantComputeRegions(
         requestOptions?: TenantsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<IsloApi.TenantRegionsResponse>> {
+    ): Promise<core.WithRawResponse<IsloApi.ListPageComputeRegionResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
             this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
             requestOptions?.headers,
         );
         const _response = await (this._options.fetcher ?? core.fetcher)({
@@ -66,7 +597,10 @@ export class TenantsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as IsloApi.TenantRegionsResponse, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as IsloApi.ListPageComputeRegionResponse,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -88,5 +622,91 @@ export class TenantsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/tenants/regions");
+    }
+
+    /**
+     * @param {IsloApi.ListTenantUserIdentifiersRequest} request
+     * @param {TenantsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.tenants.listTenantUserIdentifiers({
+     *         user_id: "user_id"
+     *     })
+     */
+    public listTenantUserIdentifiers(
+        request: IsloApi.ListTenantUserIdentifiersRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.ListPageUserIdentifierResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__listTenantUserIdentifiers(request, requestOptions));
+    }
+
+    private async __listTenantUserIdentifiers(
+        request: IsloApi.ListTenantUserIdentifiersRequest,
+        requestOptions?: TenantsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.ListPageUserIdentifierResponse>> {
+        const { user_id: userId, limit, cursor, sort } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+            cursor,
+            sort,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `tenants/users/${core.url.encodePathParam(userId)}/identifiers`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as IsloApi.ListPageUserIdentifierResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/tenants/users/{user_id}/identifiers",
+        );
     }
 }

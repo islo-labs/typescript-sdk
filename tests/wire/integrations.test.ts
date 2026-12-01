@@ -5,150 +5,34 @@ import { Islo } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("IntegrationsClient", () => {
-    test("list_integration_providers", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            providers: [
-                { name: "name", hosts: ["hosts"], apps: [{ auth_method: "oauth", scope: "user", app_id: "app_id" }] },
-            ],
-        };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/providers")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.integrations.listIntegrationProviders();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("list_integration_triggers", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            triggers: [
-                {
-                    provider: "provider",
-                    name: "name",
-                    kind: "kind",
-                    title: "title",
-                    description: "description",
-                    selector_schema: { key: "value" },
-                    filter_operators: ["filter_operators"],
-                    raw_payload_example: { key: "value" },
-                    docs_url: "docs_url",
-                    connected: true,
-                },
-            ],
-        };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/triggers")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.integrations.listIntegrationTriggers();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("get_integration_trigger (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            provider: "provider",
-            name: "name",
-            kind: "kind",
-            title: "title",
-            description: "description",
-            selector_schema: { key: "value" },
-            filter_operators: ["filter_operators"],
-            raw_payload_example: { key: "value" },
-            docs_url: "docs_url",
-            connected: true,
-        };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/triggers/provider/trigger_name")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.integrations.getIntegrationTrigger({
-            provider: "provider",
-            trigger_name: "trigger_name",
-        });
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("get_integration_trigger (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/triggers/provider/trigger_name")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.getIntegrationTrigger({
-                provider: "provider",
-                trigger_name: "trigger_name",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
     test("list_integrations (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
-            integrations: [
+            items: [
                 {
-                    provider: "provider",
-                    connected: true,
-                    level: "user",
                     auth_method: "oauth",
-                    preset_id: "preset_id",
+                    bot_username: "bot_username",
+                    connected: true,
+                    credential_expires_at: "2023-01-15",
                     display_name: "display_name",
+                    level: "user",
+                    mcp_url: "mcp_url",
+                    needs_reconnect: true,
+                    pending: true,
+                    preset_id: "preset_id",
+                    provider: "provider",
+                    requires_reconnection: true,
                 },
             ],
+            next_cursor: "next_cursor",
+            total: 1,
         };
 
         server.mockEndpoint().get("/integrations").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -162,6 +46,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -179,6 +64,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -196,6 +82,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -208,15 +95,834 @@ describe("IntegrationsClient", () => {
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 
+    test("connect_atlassian_forge (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { install_url: "install_url" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/connect")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.connectAtlassianForge();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("connect_atlassian_forge (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/connect")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.connectAtlassianForge();
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("connect_atlassian_forge (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/connect")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.connectAtlassianForge();
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("connect_atlassian_forge (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/connect")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.connectAtlassianForge();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("connect_atlassian_forge (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/connect")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.connectAtlassianForge();
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = {
+            cloud_id: "cloud_id",
+            connected_at: "2024-01-15T09:30:00Z",
+            hostname: "hostname",
+            public_id: "public_id",
+            state: "active",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.confirmAtlassianForgePairCode({
+            code: "code",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("confirm_atlassian_forge_pair_code (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.TooManyRequestsError);
+    });
+
+    test("confirm_atlassian_forge_pair_code (8)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("preview_atlassian_forge_pair_code (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "code" };
+        const rawResponseBody = { hostname: "hostname", state: "valid" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.previewAtlassianForgePairCode({
+            code: "code",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("preview_atlassian_forge_pair_code (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("preview_atlassian_forge_pair_code (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("preview_atlassian_forge_pair_code (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("preview_atlassian_forge_pair_code (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("preview_atlassian_forge_pair_code (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.TooManyRequestsError);
+    });
+
+    test("preview_atlassian_forge_pair_code (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { code: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pair-preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode({
+                code: "x",
+            });
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("list_atlassian_forge_sites (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    cloud_id: "cloud_id",
+                    connected_at: "2024-01-15T09:30:00Z",
+                    hostname: "hostname",
+                    public_id: "public_id",
+                    state: "active",
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/atlassian/forge/sites")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.listAtlassianForgeSites();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_atlassian_forge_sites (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/atlassian/forge/sites")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listAtlassianForgeSites();
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("list_atlassian_forge_sites (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/atlassian/forge/sites")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listAtlassianForgeSites();
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("list_atlassian_forge_sites (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/atlassian/forge/sites")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listAtlassianForgeSites();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_atlassian_forge_sites (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/atlassian/forge/sites")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listAtlassianForgeSites();
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("disconnect_atlassian_forge_site (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.disconnectAtlassianForgeSite({
+            public_id: "public_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("disconnect_atlassian_forge_site (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.disconnectAtlassianForgeSite({
+                public_id: "public_id",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("disconnect_atlassian_forge_site (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.disconnectAtlassianForgeSite({
+                public_id: "public_id",
+            });
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("disconnect_atlassian_forge_site (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.disconnectAtlassianForgeSite({
+                public_id: "public_id",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("disconnect_atlassian_forge_site (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.disconnectAtlassianForgeSite({
+                public_id: "public_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("disconnect_atlassian_forge_site (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .delete("/integrations/atlassian/forge/sites/public_id")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.disconnectAtlassianForgeSite({
+                public_id: "public_id",
+            });
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
     test("list_custom_services (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
-        const rawResponseBody = { services: [{ name: "name", slug: "slug", auth_method: "oauth" }] };
+        const rawResponseBody = {
+            items: [{ auth_method: "oauth", name: "name", slug: "slug" }],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
 
         server
             .mockEndpoint()
@@ -235,6 +941,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -258,6 +965,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -281,6 +989,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -304,10 +1013,11 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { custom: { name: "name", slug: "slug" } };
-        const rawResponseBody = { app_id: "app_id", name: "name", slug: "slug", auth_method: "oauth" };
+        const rawResponseBody = { app_id: "app_id", auth_method: "oauth", name: "name", slug: "slug" };
 
         server
             .mockEndpoint()
@@ -332,6 +1042,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { custom: { name: "name", slug: "slug" } };
@@ -361,6 +1072,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { custom: { name: "name", slug: "slug" } };
@@ -390,6 +1102,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { custom: { name: "name", slug: "slug" } };
@@ -419,6 +1132,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
         const rawRequestBody = { custom: { name: "name", slug: "slug" } };
@@ -448,6 +1162,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -455,14 +1170,14 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(200)
             .jsonBody(rawResponseBody)
             .build();
 
         const response = await client.integrations.disconnectCustomIntegration({
-            descope_app_id: "descope_app_id",
+            provider: "provider",
         });
         expect(response).toEqual(rawResponseBody);
     });
@@ -472,6 +1187,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -479,7 +1195,7 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(400)
             .jsonBody(rawResponseBody)
@@ -487,7 +1203,7 @@ describe("IntegrationsClient", () => {
 
         await expect(async () => {
             return await client.integrations.disconnectCustomIntegration({
-                descope_app_id: "descope_app_id",
+                provider: "provider",
             });
         }).rejects.toThrow(IsloApi.BadRequestError);
     });
@@ -497,6 +1213,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -504,7 +1221,7 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(401)
             .jsonBody(rawResponseBody)
@@ -512,7 +1229,7 @@ describe("IntegrationsClient", () => {
 
         await expect(async () => {
             return await client.integrations.disconnectCustomIntegration({
-                descope_app_id: "descope_app_id",
+                provider: "provider",
             });
         }).rejects.toThrow(IsloApi.UnauthorizedError);
     });
@@ -522,6 +1239,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -529,7 +1247,7 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(403)
             .jsonBody(rawResponseBody)
@@ -537,7 +1255,7 @@ describe("IntegrationsClient", () => {
 
         await expect(async () => {
             return await client.integrations.disconnectCustomIntegration({
-                descope_app_id: "descope_app_id",
+                provider: "provider",
             });
         }).rejects.toThrow(IsloApi.ForbiddenError);
     });
@@ -547,6 +1265,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -554,7 +1273,7 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(404)
             .jsonBody(rawResponseBody)
@@ -562,7 +1281,7 @@ describe("IntegrationsClient", () => {
 
         await expect(async () => {
             return await client.integrations.disconnectCustomIntegration({
-                descope_app_id: "descope_app_id",
+                provider: "provider",
             });
         }).rejects.toThrow(IsloApi.NotFoundError);
     });
@@ -572,6 +1291,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -579,7 +1299,7 @@ describe("IntegrationsClient", () => {
 
         server
             .mockEndpoint()
-            .delete("/integrations/custom/descope_app_id")
+            .delete("/integrations/custom/provider")
             .respondWith()
             .statusCode(422)
             .jsonBody(rawResponseBody)
@@ -587,7 +1307,661 @@ describe("IntegrationsClient", () => {
 
         await expect(async () => {
             return await client.integrations.disconnectCustomIntegration({
-                descope_app_id: "descope_app_id",
+                provider: "provider",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_gitlab_projects (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    default_branch: "default_branch",
+                    id: 1,
+                    name: "name",
+                    path_with_namespace: "path_with_namespace",
+                    web_url: "web_url",
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.listGitlabProjects();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_gitlab_projects (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(400)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.BadRequestError);
+    });
+
+    test("list_gitlab_projects (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("list_gitlab_projects (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("list_gitlab_projects (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("list_gitlab_projects (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_gitlab_projects (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/gitlab/projects")
+            .respondWith()
+            .statusCode(502)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listGitlabProjects();
+        }).rejects.toThrow(IsloApi.BadGatewayError);
+    });
+
+    test("get_integration_manager_targets (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = [
+            {
+                display_name: "display_name",
+                factory_id: "factory_id",
+                installation_id: "installation_id",
+                provider: "provider",
+            },
+        ];
+
+        server
+            .mockEndpoint()
+            .get("/integrations/manager-targets")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.getIntegrationManagerTargets();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_integration_manager_targets (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/manager-targets")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.getIntegrationManagerTargets();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("set_integration_manager_target (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = {};
+        const rawResponseBody = {
+            display_name: "display_name",
+            factory_id: "factory_id",
+            installation_id: "installation_id",
+            provider: "provider",
+        };
+
+        server
+            .mockEndpoint()
+            .put("/integrations/manager-targets/installation_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.setIntegrationManagerTarget({
+            installation_id: "installation_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("set_integration_manager_target (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { factory_id: null };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .put("/integrations/manager-targets/installation_id")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.setIntegrationManagerTarget({
+                installation_id: "installation_id",
+                factory_id: null,
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_integration_providers", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                { apps: [{ app_id: "app_id", auth_method: "oauth", scope: "user" }], hosts: ["hosts"], name: "name" },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/providers")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.listIntegrationProviders();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_integration_trigger_events (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    complete: true,
+                    effect_count: 1,
+                    effects: [{ kind: "line", status: "status" }],
+                    event_name: "event_name",
+                    id: "id",
+                    invocation_status: "invocation_status",
+                    outcome: "outcome",
+                    provider: "provider",
+                    provider_delivery_id: "provider_delivery_id",
+                    received_at: "2024-01-15T09:30:00Z",
+                },
+            ],
+            next_cursor: "next_cursor",
+            oldest_available_at: "2024-01-15T09:30:00Z",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint({ once: false })
+            .get("/integrations/trigger-events")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const expected = rawResponseBody;
+        const page = await client.integrations.listIntegrationTriggerEvents();
+
+        expect(expected.items).toEqual(page.data);
+        expect(page.hasNextPage()).toBe(true);
+        const nextPage = await page.getNextPage();
+        expect(expected.items).toEqual(nextPage.data);
+    });
+
+    test("list_integration_trigger_events (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/trigger-events")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listIntegrationTriggerEvents();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("get_integration_trigger_event (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            complete: true,
+            delivery_results: {
+                key: {
+                    deduplicated: true,
+                    delivery_id: "delivery_id",
+                    line_run_id: "line_run_id",
+                    skip_reason: "skip_reason",
+                    status: "started",
+                },
+            },
+            effect_count: 1,
+            effects: [
+                {
+                    delivery_id: "delivery_id",
+                    factory: "factory",
+                    factory_id: "factory_id",
+                    failure_code: "failure_code",
+                    failure_summary: "failure_summary",
+                    kind: "line",
+                    line: "line",
+                    line_id: "line_id",
+                    line_run_id: "line_run_id",
+                    line_version: 1,
+                    line_version_id: "line_version_id",
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    workflow_id: "workflow_id",
+                },
+            ],
+            event_name: "event_name",
+            failure_code: "failure_code",
+            failure_summary: "failure_summary",
+            id: "id",
+            invocation_status: "invocation_status",
+            oldest_available_at: "2024-01-15T09:30:00Z",
+            outcome: "outcome",
+            payload: { key: "value" },
+            payload_redacted_bytes: 1,
+            payload_truncated: true,
+            provider: "provider",
+            provider_delivery_id: "provider_delivery_id",
+            received_at: "2024-01-15T09:30:00Z",
+            skip_reason: "skip_reason",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/trigger-events/event_id")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.getIntegrationTriggerEvent({
+            event_id: "event_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_integration_trigger_event (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/trigger-events/event_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.getIntegrationTriggerEvent({
+                event_id: "event_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_integration_triggers", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    connected: true,
+                    description: "description",
+                    docs_url: "docs_url",
+                    filter_operators: ["filter_operators"],
+                    kind: "kind",
+                    name: "name",
+                    provider: "provider",
+                    raw_payload_example: { key: "value" },
+                    selector_schema: { key: "value" },
+                    title: "title",
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/triggers")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.listIntegrationTriggers();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_connected_integration_triggers (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    connected: true,
+                    description: "description",
+                    docs_url: "docs_url",
+                    filter_operators: ["filter_operators"],
+                    kind: "kind",
+                    name: "name",
+                    provider: "provider",
+                    raw_payload_example: { key: "value" },
+                    selector_schema: { key: "value" },
+                    title: "title",
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/triggers/connected")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.listConnectedIntegrationTriggers();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_connected_integration_triggers (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/triggers/connected")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.listConnectedIntegrationTriggers();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("get_integration_trigger (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            connected: true,
+            description: "description",
+            docs_url: "docs_url",
+            filter_operators: ["filter_operators"],
+            kind: "kind",
+            name: "name",
+            provider: "provider",
+            raw_payload_example: { key: "value" },
+            selector_schema: { key: "value" },
+            title: "title",
+        };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/triggers/provider/trigger_name")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.getIntegrationTrigger({
+            provider: "provider",
+            trigger_name: "trigger_name",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("get_integration_trigger (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/integrations/triggers/provider/trigger_name")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.getIntegrationTrigger({
+                provider: "provider",
+                trigger_name: "trigger_name",
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
@@ -597,24 +1971,29 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
             provider: "provider",
-            user: {
-                connected: true,
-                connected_at: "connected_at",
-                username: "username",
-                email: "email",
-                scopes: ["scopes"],
-            },
             tenant: {
                 connected: true,
                 connected_at: "connected_at",
-                username: "username",
                 email: "email",
+                pending: true,
+                requires_reconnection: true,
                 scopes: ["scopes"],
+                username: "username",
+            },
+            user: {
+                connected: true,
+                connected_at: "connected_at",
+                email: "email",
+                pending: true,
+                requires_reconnection: true,
+                scopes: ["scopes"],
+                username: "username",
             },
         };
 
@@ -637,6 +2016,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -662,6 +2042,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -687,6 +2068,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -712,6 +2094,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -737,6 +2120,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -761,6 +2145,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -786,6 +2171,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -811,6 +2197,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -836,6 +2223,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -861,6 +2249,7 @@ describe("IntegrationsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -878,66 +2267,6 @@ describe("IntegrationsClient", () => {
             return await client.integrations.disconnectIntegration({
                 provider: "provider",
             });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("list_connected_integration_triggers (1)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = {
-            triggers: [
-                {
-                    provider: "provider",
-                    name: "name",
-                    kind: "kind",
-                    title: "title",
-                    description: "description",
-                    selector_schema: { key: "value" },
-                    filter_operators: ["filter_operators"],
-                    raw_payload_example: { key: "value" },
-                    docs_url: "docs_url",
-                    connected: true,
-                },
-            ],
-        };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/triggers/connected")
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        const response = await client.integrations.listConnectedIntegrationTriggers();
-        expect(response).toEqual(rawResponseBody);
-    });
-
-    test("list_connected_integration_triggers (2)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .get("/integrations/triggers/connected")
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.listConnectedIntegrationTriggers();
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 });

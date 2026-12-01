@@ -8,13 +8,26 @@ import type * as IsloApi from "../index.js";
  * ``provider`` is the stable identifier (preset id or custom slug).
  * ``display_name`` carries the human-readable label for customs (the
  * free-form text the creator typed); presets surface their static name
- * via the frontend's preset catalog so this stays None for them.
+ * via the frontend's preset catalog so this stays None for them, except
+ * a connected GitLab workspace, where it is the connected group's path.
+ * ``requires_reconnection`` marks a saved workspace grant whose
+ * installation was never finalized (or was released), so it is not
+ * connected and the user must reconnect or disconnect it.
  */
 export interface IntegrationStatus {
-    provider: string;
-    connected: boolean;
-    level?: (IsloApi.IntegrationLevel | null) | undefined;
     auth_method?: (IsloApi.AuthMethod | null) | undefined;
-    preset_id?: (string | null) | undefined;
+    /** The username of the bot that acts for a connected GitLab workspace; mention it to start work. Null otherwise. */
+    bot_username?: (string | null) | undefined;
+    connected: boolean;
+    /** When the workspace credential Islo acts with expires (GitLab: the bot's access token, rotated ahead of expiry). Once it is reached, needs_reconnect is true. Null for other integrations. */
+    credential_expires_at?: (string | null) | undefined;
     display_name?: (string | null) | undefined;
+    level?: (IsloApi.IntegrationLevel | null) | undefined;
+    mcp_url?: (string | null) | undefined;
+    /** Connected, but a stored credential is known to be dead; reconnect the integration. Set for native workspace installs (GitLab today) and false otherwise. */
+    needs_reconnect?: boolean | undefined;
+    pending?: boolean | undefined;
+    preset_id?: (string | null) | undefined;
+    provider: string;
+    requires_reconnection?: boolean | undefined;
 }

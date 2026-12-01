@@ -4,7 +4,10 @@ import type * as IsloApi from "../index.js";
 
 export type IntegrationTriggerSectionOutputSelector =
     | IsloApi.IntegrationTriggerSectionOutputSelector.Github
+    | IsloApi.IntegrationTriggerSectionOutputSelector.Gitlab
+    | IsloApi.IntegrationTriggerSectionOutputSelector.Jira
     | IsloApi.IntegrationTriggerSectionOutputSelector.Linear
+    | IsloApi.IntegrationTriggerSectionOutputSelector.Sentry
     | IsloApi.IntegrationTriggerSectionOutputSelector.Slack;
 
 export namespace IntegrationTriggerSectionOutputSelector {
@@ -12,8 +15,20 @@ export namespace IntegrationTriggerSectionOutputSelector {
         provider: "github";
     }
 
+    export interface Gitlab extends IsloApi.GitLabProjectSelector {
+        provider: "gitlab";
+    }
+
+    export interface Jira extends IsloApi.JiraSiteSelector {
+        provider: "jira";
+    }
+
     export interface Linear extends IsloApi.LinearIssueSelector {
         provider: "linear";
+    }
+
+    export interface Sentry extends IsloApi.SentryProjectSelector {
+        provider: "sentry";
     }
 
     export interface Slack extends IsloApi.SlackChannelSelector {

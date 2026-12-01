@@ -5,24 +5,445 @@ import { Islo } from "../../src/Client";
 import { mockServerPool } from "../mock-server/MockServerPool";
 
 describe("TenantsClient", () => {
+    test("listClaimableIdentities (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    email: "email",
+                    handle: "handle",
+                    id: "id",
+                    name: "name",
+                    provider: "linear",
+                    run_count: 1,
+                    running_count: 1,
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identities/claimable")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.listClaimableIdentities();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("listClaimableIdentities (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identities/claimable")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.listClaimableIdentities();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("unlinkIdentity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        server.mockEndpoint().delete("/tenants/identities/identity_id").respondWith().statusCode(200).build();
+
+        const response = await client.tenants.unlinkIdentity({
+            identity_id: "identity_id",
+        });
+        expect(response).toEqual(undefined);
+    });
+
+    test("unlinkIdentity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .delete("/tenants/identities/identity_id")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.unlinkIdentity({
+                identity_id: "identity_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("claimIdentity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            email: "email",
+            handle: "handle",
+            id: "id",
+            name: "name",
+            provider: "linear",
+            run_count: 1,
+            running_count: 1,
+            runs: [{ id: "id", line: "line", name: "name", status: "status" }],
+        };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identities/identity_id/claim")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.claimIdentity({
+            identity_id: "identity_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("claimIdentity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identities/identity_id/claim")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.claimIdentity({
+                identity_id: "identity_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("previewIdentity (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            email: "email",
+            handle: "handle",
+            id: "id",
+            name: "name",
+            provider: "linear",
+            run_count: 1,
+            running_count: 1,
+            runs: [{ id: "id", line: "line", name: "name", status: "status" }],
+        };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identities/identity_id/preview")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.previewIdentity({
+            identity_id: "identity_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("previewIdentity (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identities/identity_id/preview")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.previewIdentity({
+                identity_id: "identity_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_my_identity_suggestions (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    confidence: 1.1,
+                    email: "email",
+                    evidence: { key: "value" },
+                    handle: "handle",
+                    id: "id",
+                    identity_id: "identity_id",
+                    name: "name",
+                    provider: "provider",
+                    reason: "reason",
+                    run_count: 1,
+                    running_count: 1,
+                    shared_runs: 1,
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identity-suggestions")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.listMyIdentitySuggestions();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_my_identity_suggestions (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/identity-suggestions")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.listMyIdentitySuggestions();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("confirm_my_identity_suggestion (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            confidence: 1.1,
+            email: "email",
+            evidence: { key: "value" },
+            handle: "handle",
+            id: "id",
+            identity_id: "identity_id",
+            name: "name",
+            provider: "provider",
+            reason: "reason",
+            run_count: 1,
+            running_count: 1,
+            shared_runs: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identity-suggestions/suggestion_id/confirm")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.confirmMyIdentitySuggestion({
+            suggestion_id: "suggestion_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("confirm_my_identity_suggestion (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identity-suggestions/suggestion_id/confirm")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.confirmMyIdentitySuggestion({
+                suggestion_id: "suggestion_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("dismiss_my_identity_suggestion (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            confidence: 1.1,
+            email: "email",
+            evidence: { key: "value" },
+            handle: "handle",
+            id: "id",
+            identity_id: "identity_id",
+            name: "name",
+            provider: "provider",
+            reason: "reason",
+            run_count: 1,
+            running_count: 1,
+            shared_runs: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identity-suggestions/suggestion_id/dismiss")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.dismissMyIdentitySuggestion({
+            suggestion_id: "suggestion_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("dismiss_my_identity_suggestion (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/tenants/identity-suggestions/suggestion_id/dismiss")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.dismissMyIdentitySuggestion({
+                suggestion_id: "suggestion_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
     test("list_tenant_compute_regions (1)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
         const rawResponseBody = {
-            regions: [
+            items: [
                 {
+                    api_url: "https://ca.compute.islo.dev",
+                    is_default: true,
                     key: "us-west",
                     label: "US West",
-                    api_url: "https://ca.compute.islo.dev",
                     ws_url: "wss://ca.compute.islo.dev",
-                    is_default: true,
                 },
             ],
+            next_cursor: "next_cursor",
+            total: 1,
         };
 
         server.mockEndpoint().get("/tenants/regions").respondWith().statusCode(200).jsonBody(rawResponseBody).build();
@@ -36,6 +457,7 @@ describe("TenantsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -53,6 +475,7 @@ describe("TenantsClient", () => {
         const client = new Islo({
             maxRetries: 0,
             apiKey: "test",
+            apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
 
@@ -62,6 +485,71 @@ describe("TenantsClient", () => {
 
         await expect(async () => {
             return await client.tenants.listTenantComputeRegions();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("list_tenant_user_identifiers (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            items: [
+                {
+                    created_at: "2024-01-15T09:30:00Z",
+                    email: "email",
+                    handle: "handle",
+                    id: "id",
+                    name: "name",
+                    provider: "provider",
+                    provider_user_id: "provider_user_id",
+                },
+            ],
+            next_cursor: "next_cursor",
+            total: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/users/user_id/identifiers")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.tenants.listTenantUserIdentifiers({
+            user_id: "user_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("list_tenant_user_identifiers (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .get("/tenants/users/user_id/identifiers")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.tenants.listTenantUserIdentifiers({
+                user_id: "user_id",
+            });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 });
