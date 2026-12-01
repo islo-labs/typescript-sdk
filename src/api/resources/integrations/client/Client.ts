@@ -1239,7 +1239,7 @@ export class IntegrationsClient {
                 const _queryParams: Record<string, unknown> = {
                     cursor,
                     limit,
-                    sort: sort !== undefined ? sort : undefined,
+                    sort: sort != null ? sort : undefined,
                     provider: provider !== undefined ? toJson(provider) : undefined,
                     event_name: eventName !== undefined ? toJson(eventName) : undefined,
                     invocation_status: invocationStatus !== undefined ? toJson(invocationStatus) : undefined,
