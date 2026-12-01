@@ -13,7 +13,7 @@ export interface MachineResponse {
     level?: MachineResponse.Level | undefined;
     lifecycle: IsloApi.LifecyclePolicy | null;
     line_name: string;
-    manifest_sources?: Record<string, MachineResponse.ManifestSources.Item>[] | undefined;
+    manifest_sources?: Record<string, IsloApi.ManifestSourceValue>[] | undefined;
     memory_mb: number;
     name: string;
     platform?: MachineResponse.Platform | undefined;
@@ -44,12 +44,6 @@ export namespace MachineResponse {
         Verify: "verify",
     } as const;
     export type Level = (typeof Level)[keyof typeof Level];
-    export type ManifestSources = ManifestSources.Item[];
-
-    export namespace ManifestSources {
-        export type Item = string | number | boolean;
-    }
-
     export const Platform = {
         Linux: "linux",
         Windows: "windows",

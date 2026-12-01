@@ -12,6 +12,21 @@
         "noSerdeLayer": true,
         "useBrandedStringAliases": false,
         "packageJson": {
+            "scripts": {
+                "format": "biome format --write --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "format:check": "biome format --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "lint": "biome lint --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "lint:fix": "biome lint --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "check": "biome check --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "check:fix": "biome check --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+                "build": "pnpm build:cjs && pnpm build:esm",
+                "build:cjs": "tsc --project ./tsconfig.cjs.json",
+                "build:esm": "tsc --project ./tsconfig.esm.json && node scripts/rename-to-esm-files.js dist/esm",
+                "test": "vitest",
+                "test:unit": "vitest --project unit",
+                "test:wire": "vitest --project wire",
+                "prepare": "npm run build:cjs && npm run build:esm"
+            },
             "name": "@islo-labs/sdk",
             "description": "Official TypeScript SDK for islo.dev",
             "repository": "https://github.com/islo-labs/typescript-sdk",
@@ -22,9 +37,9 @@
             }
         }
     },
-    "originGitCommit": "1b4653e6c8668ce0c3e88f55d935d30482ed1404",
+    "originGitCommit": "d7d3c86e26b9ecc55304ead0362cd02826acec5b",
     "originGitCommitIsDirty": false,
     "invokedBy": "ci",
     "ciProvider": "github",
-    "sdkVersion": "0.0.39"
+    "sdkVersion": "0.0.40"
 }

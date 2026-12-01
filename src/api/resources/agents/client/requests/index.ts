@@ -1,6 +1,5 @@
 export type { AgentChatUpdate } from "./AgentChatUpdate.js";
 export { AgentPatch } from "./AgentPatch.js";
-export type { AgentSessionCreate } from "./AgentSessionCreate.js";
 export type { ConversationReadRequest } from "./ConversationReadRequest.js";
 export type { CreateFactoryAgentRequest } from "./CreateFactoryAgentRequest.js";
 export type { DeleteFactoryAgentRequest } from "./DeleteFactoryAgentRequest.js";
@@ -11,6 +10,5 @@ export type { GetTenantAgentChatHistoryRequest } from "./GetTenantAgentChatHisto
 export type { GetTenantAgentChatInputsRequest } from "./GetTenantAgentChatInputsRequest.js";
 export type { ListFactoryAgentsRequest } from "./ListFactoryAgentsRequest.js";
 export type { ListTenantConversationSummariesRequest } from "./ListTenantConversationSummariesRequest.js";
-export type { StopFactoryAgentSessionRequest } from "./StopFactoryAgentSessionRequest.js";
 export { TenantAgentConversationCreate } from "./TenantAgentConversationCreate.js";
 export type { ValidateFactoryAgentRequest } from "./ValidateFactoryAgentRequest.js";

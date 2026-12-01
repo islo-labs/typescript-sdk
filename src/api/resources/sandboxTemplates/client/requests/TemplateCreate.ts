@@ -14,7 +14,7 @@ export interface TemplateCreate {
     gateway_profile_name?: string | null;
     init?: IsloApi.TemplateCreateInit | null;
     lifecycle?: IsloApi.LifecyclePolicy | null;
-    manifest_sources?: Record<string, TemplateCreate.ManifestSources.Item>[] | null;
+    manifest_sources?: Record<string, IsloApi.ManifestSourceValue>[] | null;
     memory_mb?: number | null;
     name: string;
     platform?: TemplateCreate.Platform;
@@ -24,12 +24,6 @@ export interface TemplateCreate {
 }
 
 export namespace TemplateCreate {
-    export type ManifestSources = ManifestSources.Item[];
-
-    export namespace ManifestSources {
-        export type Item = string | number | boolean;
-    }
-
     export const Platform = {
         Linux: "linux",
         Windows: "windows",
