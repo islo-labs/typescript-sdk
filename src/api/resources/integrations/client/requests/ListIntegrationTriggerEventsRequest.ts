@@ -9,7 +9,7 @@ import type * as IsloApi from "../../../../index.js";
 export interface ListIntegrationTriggerEventsRequest {
     cursor?: string | null;
     limit?: number;
-    sort?: IsloApi.ListIntegrationTriggerEventsRequestSort | null;
+    sort?: IsloApi.ListIntegrationTriggerEventsRequestSort;
     provider?: string[] | null;
     event_name?: string[] | null;
     invocation_status?: string[] | null;
