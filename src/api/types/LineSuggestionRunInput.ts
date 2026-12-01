@@ -14,6 +14,7 @@ export namespace LineSuggestionRunInput {
         GithubIssueUrl: "github_issue_url",
         GithubPullRequestUrl: "github_pull_request_url",
         GitlabMergeRequestUrl: "gitlab_merge_request_url",
+        GitlabIssueUrl: "gitlab_issue_url",
         Text: "text",
     } as const;
     export type Kind = (typeof Kind)[keyof typeof Kind];

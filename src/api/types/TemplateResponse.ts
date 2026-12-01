@@ -10,7 +10,7 @@ export interface TemplateResponse {
     gateway_profile_name?: (string | null) | undefined;
     init?: (IsloApi.TemplateResponseInit | null) | undefined;
     lifecycle?: (IsloApi.LifecyclePolicy | null) | undefined;
-    manifest_sources?: (Record<string, TemplateResponse.ManifestSources.Item>[] | null) | undefined;
+    manifest_sources?: (Record<string, IsloApi.ManifestSourceValue>[] | null) | undefined;
     memory_mb?: (number | null) | undefined;
     name: string;
     platform?: TemplateResponse.Platform | undefined;
@@ -21,12 +21,6 @@ export interface TemplateResponse {
 }
 
 export namespace TemplateResponse {
-    export type ManifestSources = ManifestSources.Item[];
-
-    export namespace ManifestSources {
-        export type Item = string | number | boolean;
-    }
-
     export const Platform = {
         Linux: "linux",
         Windows: "windows",

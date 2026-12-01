@@ -15,7 +15,8 @@ export namespace EventTriggerSectionOutput {
     export const Event = {
         IsloLineRunStarted: "islo.line_run.started",
         IsloLineRunFinished: "islo.line_run.finished",
-        IsloJobRunFinished: "islo.job_run.finished",
+        IsloLineRunStageStarted: "islo.line_run.stage_started",
+        IsloLineRunStageFinished: "islo.line_run.stage_finished",
     } as const;
     export type Event = (typeof Event)[keyof typeof Event];
 }
