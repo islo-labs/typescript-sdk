@@ -85,7 +85,7 @@ const client = new Islo(); // Picks up ISLO_API_KEY automatically
 const client = new Islo({ apiKey: "your-api-key" });
 ```
 
-### Custom URLs
+### Custom control URL
 
 ```typescript
 import { Islo } from "@islo-labs/sdk";
@@ -93,7 +93,6 @@ import { Islo } from "@islo-labs/sdk";
 const client = new Islo({
     apiKey: "your-api-key",
     baseUrl: "https://api.customer.example.com",
-    computeUrl: "https://compute.customer.example.com",
 });
 ```
 
@@ -103,7 +102,7 @@ const client = new Islo({
 |---------------------|-------------|---------|
 | `ISLO_API_KEY` | API key exchanged for a short-lived JWT | — |
 | `ISLO_BASE_URL` | Control-plane API base URL | `https://api.islo.dev` |
-| `ISLO_COMPUTE_URL` | Compute-plane API base URL | `https://ca.compute.islo.dev` |
+| `ISLO_COMPUTE_URL` | Compute-plane API base URL | Tenant default from `/tenants/regions` |
 
 ## Development
 
@@ -130,9 +129,9 @@ A full reference for this library is available [here](https://github.com/islo-la
 Instantiate and use the client with the following:
 
 ```typescript
-import { Islo, IsloApiEnvironment } from "@islo-labs/sdk";
+import { Islo } from "@islo-labs/sdk";
 
-const client = new Islo({ environment: IsloApiEnvironment.Production, apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
+const client = new Islo({ apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
 await client.byo.startByoInferenceSetup({
     source_kind: "databricks"
 });
@@ -143,10 +142,9 @@ await client.byo.startByoInferenceSetup({
 This SDK allows you to configure different environments for API requests.
 
 ```typescript
-import { Islo, IsloApiEnvironment } from "@islo-labs/sdk";
+import { Islo } from "@islo-labs/sdk";
 
 const client = new Islo({
-    environment: IsloApiEnvironment.Production,
 });
 ```
 
@@ -190,9 +188,9 @@ You can upload files using the client:
 ```typescript
 import { createReadStream } from "fs";
 import * as fs from "fs";
-import { Islo, IsloApiEnvironment } from "@islo-labs/sdk";
+import { Islo } from "@islo-labs/sdk";
 
-const client = new Islo({ environment: IsloApiEnvironment.Production, apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
+const client = new Islo({ apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
 await client.factories.createFactoryKnowledgeMedia({
     file: fs.createReadStream("/path/to/your/file"),
     factory_id: "factory_id",
@@ -623,9 +621,9 @@ const text = new TextDecoder().decode(bytes);
 List endpoints are paginated. The SDK provides an iterator so that you can simply loop over the items:
 
 ```typescript
-import { Islo, IsloApiEnvironment } from "@islo-labs/sdk";
+import { Islo } from "@islo-labs/sdk";
 
-const client = new Islo({ environment: IsloApiEnvironment.Production, apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
+const client = new Islo({ apiKey: "YOUR_API_KEY", apiVersion: "2026-09-15" });
 const pageableResponse = await client.environments.listEnvironments();
 for await (const item of pageableResponse) {
     console.log(item);
@@ -869,3 +867,11 @@ a proof of concept, but know that we will not be able to merge it as-is. We sugg
 an issue first to discuss with us!
 
 On the other hand, contributions to the README are always very welcome!
+
+Compute routing uses `ISLO_COMPUTE_URL` when set. Otherwise the first compute
+request uses authenticated `GET /tenants/regions` on the configured control URL
+and selects the `api_url` marked `is_default`. Successful discovery is cached per
+client; concurrent requests share one lookup. Custom `fetch` and `fetcher`
+implementations are used for discovery too. Lookup failures or missing defaults
+raise an error without falling back to a fixed region. Public clients expose no
+`computeUrl` or `environment` options.
