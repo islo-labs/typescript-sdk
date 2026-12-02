@@ -8,7 +8,7 @@ export interface IsloApiEnvironmentUrls {
 export const IsloApiEnvironment = {
     Production: {
         control: "https://api.islo.dev",
-        compute: "https://ca.compute.islo.dev",
+        compute: "https://compute.invalid",
     },
 } as const;
 

@@ -6,7 +6,7 @@
  * If you include example requests/responses in your fern definition,
  * you will have tests automatically generated for you.
  */
-import { type IsloApi, Islo } from "../src/index.js";
+import { Islo, type IsloApi } from "../src/index.js";
 
 describe("test", () => {
     it("default", () => {
@@ -25,10 +25,7 @@ describe("test", () => {
     it("uses the supplied exchanged token directly", async () => {
         const client = new Islo({
             exchangedToken: async () => "session-jwt",
-            environment: {
-                control: "https://control.customer.example.com",
-                compute: "https://compute.customer.example.com",
-            },
+            baseUrl: "https://control.customer.example.com",
         });
 
         const auth = await (client as any)._options.authProvider.getAuthRequest();
@@ -40,10 +37,7 @@ describe("test", () => {
         const fetchMock = vi.fn<typeof fetch>();
         const client = new Islo({
             exchangedToken: "session-jwt",
-            environment: {
-                control: "https://control.customer.example.com",
-                compute: "https://compute.customer.example.com",
-            },
+            baseUrl: "https://control.customer.example.com",
             fetch: fetchMock,
         });
 

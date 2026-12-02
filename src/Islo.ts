@@ -7,11 +7,12 @@
 
 import type { BaseClientOptions } from "./BaseClient.js";
 import { Islo as FernIslo } from "./Client.js";
+import { fetcher as defaultFetcher } from "./core/index.js";
 import { TokenProvider } from "./custom/tokenProvider.js";
 import type { IsloApiEnvironmentUrls } from "./environments.js";
 
 const DEFAULT_BASE_URL = "https://api.islo.dev";
-const DEFAULT_COMPUTE_URL = "https://ca.compute.islo.dev";
+const COMPUTE_DISCOVERY_URL = "https://compute.invalid";
 const ENV_API_KEY = "ISLO_API_KEY";
 const ENV_BASE_URL = "ISLO_BASE_URL";
 const ENV_COMPUTE_URL = "ISLO_COMPUTE_URL";
@@ -24,22 +25,10 @@ function readEnv(name: string): string | undefined {
     return undefined;
 }
 
-function resolveEnvironment({
-    baseUrl,
-    computeUrl,
-    environment,
-}: {
-    baseUrl?: string;
-    computeUrl?: string;
-    environment?: IsloApiEnvironmentUrls;
-}): IsloApiEnvironmentUrls {
-    if (environment != null && baseUrl == null && computeUrl == null) {
-        return environment;
-    }
-
+function resolveEnvironment(baseUrl?: string): IsloApiEnvironmentUrls {
     return {
-        control: baseUrl ?? readEnv(ENV_BASE_URL) ?? environment?.control ?? DEFAULT_BASE_URL,
-        compute: computeUrl ?? readEnv(ENV_COMPUTE_URL) ?? environment?.compute ?? DEFAULT_COMPUTE_URL,
+        control: baseUrl ?? readEnv(ENV_BASE_URL) ?? DEFAULT_BASE_URL,
+        compute: readEnv(ENV_COMPUTE_URL) ?? COMPUTE_DISCOVERY_URL,
     };
 }
 
@@ -94,16 +83,6 @@ export declare namespace Islo {
          * or `https://api.islo.dev`.
          */
         baseUrl?: string;
-        /**
-         * Override the compute-plane API base URL. Falls back to `ISLO_COMPUTE_URL` env var
-         * or `https://ca.compute.islo.dev`.
-         */
-        computeUrl?: string;
-        /**
-         * Fully resolved Fern environment. Explicit `baseUrl` or `computeUrl`
-         * values override the corresponding URL.
-         */
-        environment?: IsloApiEnvironmentUrls;
         /** Refresh `refreshMarginSec` seconds before token expiry. Defaults to 60. */
         refreshMarginSec?: number;
     }
@@ -111,16 +90,8 @@ export declare namespace Islo {
 
 export class Islo extends FernIslo {
     constructor(options: Islo.Options = {}) {
-        const {
-            apiKey: apiKeyOption,
-            exchangedToken,
-            baseUrl,
-            computeUrl,
-            environment,
-            refreshMarginSec,
-            ...clientOptions
-        } = options;
-        const resolvedEnvironment = resolveEnvironment({ baseUrl, computeUrl, environment });
+        const { apiKey: apiKeyOption, exchangedToken, baseUrl, refreshMarginSec, ...clientOptions } = options;
+        const resolvedEnvironment = resolveEnvironment(baseUrl);
         const credential = resolveCredential({
             apiKey: apiKeyOption,
             exchangedToken,
@@ -129,10 +100,44 @@ export class Islo extends FernIslo {
             fetch: options.fetch,
         });
 
+        const controlClient = new FernIslo({
+            ...clientOptions,
+            environment: resolvedEnvironment,
+            apiKey: credential,
+        });
+        let discoveredUrl: Promise<string> | undefined;
+        const resolveComputeUrl = (): Promise<string> => {
+            discoveredUrl ??= controlClient.tenants
+                .listTenantComputeRegions()
+                .then((response) => {
+                    const region = response.items.find((entry) => entry.is_default);
+                    const url = region?.api_url;
+                    if (url) {
+                        const parsed = new URL(url);
+                        if (["https:", "http:"].includes(parsed.protocol) && parsed.hostname !== "compute.invalid") {
+                            return url.replace(/\/+$/, "");
+                        }
+                    }
+                    throw new Error("GET /tenants/regions did not return a default region with a usable api_url");
+                })
+                .catch((error: unknown) => {
+                    discoveredUrl = undefined;
+                    throw error;
+                });
+            return discoveredUrl;
+        };
+        const fetcher: NonNullable<BaseClientOptions["fetcher"]> = async (args) => {
+            if (new URL(args.url).origin === COMPUTE_DISCOVERY_URL) {
+                args = { ...args, url: (await resolveComputeUrl()) + args.url.slice(COMPUTE_DISCOVERY_URL.length) };
+            }
+            return (clientOptions.fetcher ?? defaultFetcher)(args);
+        };
+
         super({
             ...clientOptions,
             environment: resolvedEnvironment,
             apiKey: credential,
+            fetcher,
         });
     }
 }
