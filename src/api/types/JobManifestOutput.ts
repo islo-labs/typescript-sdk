@@ -6,6 +6,7 @@ import type * as IsloApi from "../index.js";
  * Full job.toml manifest (TOML or JSON authoring; stored as JSON).
  */
 export interface JobManifestOutput {
+    emits?: Record<string, IsloApi.EventDeclaration> | undefined;
     job: IsloApi.JobSection;
     /** Public job output contract for the job and downstream lines. */
     outputs?: (Record<string, IsloApi.JobOutputSpec | null> | null) | undefined;

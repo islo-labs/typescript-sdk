@@ -1,6 +1,6 @@
 {
     "name": "@islo-labs/sdk",
-    "version": "0.0.42",
+    "version": "0.0.43",
     "private": false,
     "repository": {
         "type": "git",
@@ -109,6 +109,28 @@
                 "default": "./dist/cjs/api/resources/agents/exports.js"
             },
             "default": "./dist/cjs/api/resources/agents/exports.js"
+        },
+        "./changes": {
+            "import": {
+                "types": "./dist/esm/api/resources/changes/exports.d.mts",
+                "default": "./dist/esm/api/resources/changes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/changes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/changes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/changes/exports.js"
+        },
+        "./events": {
+            "import": {
+                "types": "./dist/esm/api/resources/events/exports.d.mts",
+                "default": "./dist/esm/api/resources/events/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/events/exports.d.ts",
+                "default": "./dist/cjs/api/resources/events/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/events/exports.js"
         },
         "./machines": {
             "import": {

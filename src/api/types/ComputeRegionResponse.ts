@@ -3,6 +3,8 @@
 export interface ComputeRegionResponse {
     /** Base HTTPS URL for the region's compute API. */
     api_url: string;
+    /** Base HTTPS URL of the region's gateway for browser-proxy calls; empty when the region uses the default gateway. */
+    gateway_url?: (string | null) | undefined;
     /** Whether this is the tenant's default compute region. */
     is_default?: boolean | undefined;
     /** Stable region key used when creating sandboxes. */

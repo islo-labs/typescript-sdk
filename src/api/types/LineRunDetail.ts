@@ -6,13 +6,18 @@ export interface LineRunDetail {
     active_seconds?: number | undefined;
     artifact_count?: number | undefined;
     artifacts?: IsloApi.ArtifactSummary[] | undefined;
+    attention?: LineRunDetail.Attention | undefined;
     budget_used_usd?: (string | null) | undefined;
+    change_id?: (string | null) | undefined;
     chat_settings?: (IsloApi.TenantChatSettings | null) | undefined;
     completed_at?: (string | null) | undefined;
     compute_cost_cents?: number | undefined;
     cost_rated_at?: (string | null) | undefined;
     created_at: string;
+    error?: (IsloApi.LineRunError | null) | undefined;
     error_message?: (string | null) | undefined;
+    error_summary?: (string | null) | undefined;
+    event_waits?: IsloApi.EventWaitSummary[] | undefined;
     factory_id?: (string | null) | undefined;
     factory_name?: (string | null) | undefined;
     failure?: (IsloApi.LineRunFailure | null) | undefined;
@@ -25,6 +30,7 @@ export interface LineRunDetail {
     line_version_id: string | null;
     name: string;
     open_question?: (IsloApi.LineRunOpenQuestion | null) | undefined;
+    outcome?: (string | null) | undefined;
     park_kind?: (string | null) | undefined;
     parked_at?: (string | null) | undefined;
     quota_parked_seconds?: number | undefined;
@@ -39,6 +45,7 @@ export interface LineRunDetail {
     started_at?: (string | null) | undefined;
     status: string;
     stop?: (IsloApi.LineRunStop | null) | undefined;
+    stop_reason?: (string | null) | undefined;
     subscription_sessions?: IsloApi.SubscriptionSessionSummary[] | undefined;
     subscription_usage?: (IsloApi.SubscriptionUsageSummary | null) | undefined;
     subscription_window_timeline?: IsloApi.SubscriptionWindowPayload[] | undefined;
@@ -49,4 +56,13 @@ export interface LineRunDetail {
     waiting_for_answer?: boolean | undefined;
     waiting_machine?: (IsloApi.WaitingMachine | null) | undefined;
     workflow_run_id: string | null;
+}
+
+export namespace LineRunDetail {
+    export const Attention = {
+        Question: "question",
+        Running: "running",
+        Idle: "idle",
+    } as const;
+    export type Attention = (typeof Attention)[keyof typeof Attention];
 }

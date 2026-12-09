@@ -4,7 +4,8 @@ import type * as IsloApi from "../index.js";
 
 export type LineManifestOutputTransitionsItem =
     | IsloApi.LineManifestOutputTransitionsItem.Agentic
-    | IsloApi.LineManifestOutputTransitionsItem.Conditional;
+    | IsloApi.LineManifestOutputTransitionsItem.Conditional
+    | IsloApi.LineManifestOutputTransitionsItem.Wait;
 
 export namespace LineManifestOutputTransitionsItem {
     export interface Agentic extends IsloApi.AgenticTransitionOutput {
@@ -13,5 +14,9 @@ export namespace LineManifestOutputTransitionsItem {
 
     export interface Conditional extends IsloApi.ConditionalTransitionOutput {
         type: "conditional";
+    }
+
+    export interface Wait extends IsloApi.WaitTransitionOutput {
+        type: "wait";
     }
 }

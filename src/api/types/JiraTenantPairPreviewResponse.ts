@@ -2,7 +2,8 @@
 
 import type * as IsloApi from "../index.js";
 
-export interface JiraPairPreviewResponse {
+export interface JiraTenantPairPreviewResponse {
     hostname: string;
     state: IsloApi.JiraPairCodeState;
+    workspace_name: string;
 }

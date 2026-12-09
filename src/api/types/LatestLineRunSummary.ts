@@ -2,6 +2,7 @@
 
 export interface LatestLineRunSummary {
     created_at: string;
+    error_summary?: (string | null) | undefined;
     line_id: string;
     line_name: string;
     status: string;

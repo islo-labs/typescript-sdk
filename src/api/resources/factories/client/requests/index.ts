@@ -68,6 +68,7 @@ export type { RenameScopedFactoryLineRunRequest } from "./RenameScopedFactoryLin
 export type { RestoreFactoryKnowledgeVersionRequest } from "./RestoreFactoryKnowledgeVersionRequest.js";
 export type { RetryScopedFactoryLineRunRequest } from "./RetryScopedFactoryLineRunRequest.js";
 export type { SteerScopedFactoryLineRunRequest } from "./SteerScopedFactoryLineRunRequest.js";
+export type { StopScopedFactoryChatReplyRequest } from "./StopScopedFactoryChatReplyRequest.js";
 export type { StopScopedFactoryJobRunRequest } from "./StopScopedFactoryJobRunRequest.js";
 export type { StopScopedFactoryLineRunRequest } from "./StopScopedFactoryLineRunRequest.js";
 export type { TriggerScopedFactoryJobRunRequest } from "./TriggerScopedFactoryJobRunRequest.js";

@@ -36,14 +36,14 @@ export class ViewsClient {
     public listViews(
         request: IsloApi.ListViewsRequest = {},
         requestOptions?: ViewsClient.RequestOptions,
-    ): core.HttpResponsePromise<IsloApi.ListPageViewResponse> {
+    ): core.HttpResponsePromise<IsloApi.ListPageViewListItem> {
         return core.HttpResponsePromise.fromPromise(this.__listViews(request, requestOptions));
     }
 
     private async __listViews(
         request: IsloApi.ListViewsRequest = {},
         requestOptions?: ViewsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<IsloApi.ListPageViewResponse>> {
+    ): Promise<core.WithRawResponse<IsloApi.ListPageViewListItem>> {
         const { limit, cursor, sort } = request;
         const _queryParams: Record<string, unknown> = {
             limit,
@@ -79,7 +79,7 @@ export class ViewsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as IsloApi.ListPageViewResponse, rawResponse: _response.rawResponse };
+            return { data: _response.body as IsloApi.ListPageViewListItem, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {
@@ -594,6 +594,79 @@ export class ViewsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/views/{view}/content");
+    }
+
+    /**
+     * @param {IsloApi.ViewPinUpdate} request
+     * @param {ViewsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.views.pinView({
+     *         view: "view",
+     *         pinned: true
+     *     })
+     */
+    public pinView(
+        request: IsloApi.ViewPinUpdate,
+        requestOptions?: ViewsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.ViewPinResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__pinView(request, requestOptions));
+    }
+
+    private async __pinView(
+        request: IsloApi.ViewPinUpdate,
+        requestOptions?: ViewsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.ViewPinResponse>> {
+        const { view, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `views/${core.url.encodePathParam(view)}/pin`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.ViewPinResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "PATCH", "/views/{view}/pin");
     }
 
     /**

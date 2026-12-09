@@ -436,6 +436,7 @@ describe("TenantsClient", () => {
             items: [
                 {
                     api_url: "https://ca.compute.islo.dev",
+                    gateway_url: "https://us-west.gateway.islo.dev",
                     is_default: true,
                     key: "us-west",
                     label: "US West",

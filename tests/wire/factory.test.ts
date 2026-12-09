@@ -19,11 +19,14 @@ describe("FactoryClient", () => {
                 {
                     artifact_count: 1,
                     artifacts: [{}],
+                    attention: "question",
                     completed_at: "2024-01-15T09:30:00Z",
                     compute_cost_cents: 1,
                     cost_rated_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
+                    error: { code: "manifest_no_stages", domain: "platform", message: "message" },
                     error_message: "error_message",
+                    error_summary: "error_summary",
                     factory_id: "factory_id",
                     factory_name: "factory_name",
                     id: "id",
@@ -37,7 +40,9 @@ describe("FactoryClient", () => {
                         id: "id",
                         questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                     },
+                    outcome: "outcome",
                     owners: [{ provider: "provider", role: "coordinator" }],
+                    park_kind: "park_kind",
                     region: "region",
                     run_as: { display_name: "display_name", id: "id" },
                     run_params: { key: "value" },
@@ -45,6 +50,7 @@ describe("FactoryClient", () => {
                     started_at: "2024-01-15T09:30:00Z",
                     status: "status",
                     stop: { stopped_at: "2024-01-15T09:30:00Z" },
+                    stop_reason: "stop_reason",
                     total_cost_cents: 1,
                     trigger: { source: "source" },
                     triggered_by_actor: { type: "user" },
@@ -142,6 +148,7 @@ describe("FactoryClient", () => {
             items: [
                 {
                     created_at: "2024-01-15T09:30:00Z",
+                    error_summary: "error_summary",
                     line_id: "line_id",
                     line_name: "line_name",
                     status: "status",
@@ -203,13 +210,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -245,6 +270,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -283,6 +309,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -400,13 +427,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -442,6 +487,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -480,6 +526,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -605,13 +652,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -647,6 +712,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -685,6 +751,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -914,6 +981,7 @@ describe("FactoryClient", () => {
                 {
                     completed_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
+                    error_summary: "error_summary",
                     factory_key: "factory_key",
                     name: "name",
                     run_id: "run_id",
@@ -926,6 +994,7 @@ describe("FactoryClient", () => {
             needs_user_input: true,
             pending_line_runs: [
                 {
+                    error_summary: "error_summary",
                     factory_key: "factory_key",
                     name: "name",
                     run_id: "run_id",
@@ -1206,6 +1275,109 @@ describe("FactoryClient", () => {
 
         await expect(async () => {
             return await client.factory.listFactoryLineRunEvents({
+                run_id: "run_id",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("stop_factory_chat_reply (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = {
+            chat_sandbox: { name: "name", region: "region" },
+            composer: { state: "awaiting_answer", item_id: "item_id" },
+            items: [
+                {
+                    kind: "control",
+                    action: "stopped",
+                    actor: { kind: "manager", workflow_run_id: "workflow_run_id" },
+                    at: "2024-01-15T09:30:00Z",
+                    fanout_count: 1,
+                    id: "id",
+                    reason: "reason",
+                    target_stage: "target_stage",
+                    target_stages: ["target_stages"],
+                },
+            ],
+            line_runs: [
+                {
+                    completed_at: "2024-01-15T09:30:00Z",
+                    created_at: "2024-01-15T09:30:00Z",
+                    error_summary: "error_summary",
+                    factory_key: "factory_key",
+                    name: "name",
+                    run_id: "run_id",
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    waiting_for_answer: true,
+                },
+            ],
+            manager_running: true,
+            needs_user_input: true,
+            pending_line_runs: [
+                {
+                    error_summary: "error_summary",
+                    factory_key: "factory_key",
+                    name: "name",
+                    run_id: "run_id",
+                    started_at: "2024-01-15T09:30:00Z",
+                    status: "status",
+                    waiting_for_answer: true,
+                },
+            ],
+            surfaces: [
+                {
+                    label: "label",
+                    sandbox: { name: "name", region: "region" },
+                    stage_name: "stage_name",
+                    stage_visit_id: "stage_visit_id",
+                    target: { kind: "knowledge", slug: "slug" },
+                },
+            ],
+            version: 1,
+        };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/manager-turn/stop")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.factory.stopFactoryChatReply({
+            run_id: "run_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("stop_factory_chat_reply (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/factory/line-runs/run_id/manager-turn/stop")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.factory.stopFactoryChatReply({
                 run_id: "run_id",
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
@@ -1730,13 +1902,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -1772,6 +1962,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -1810,6 +2001,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -2015,13 +2207,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -2057,6 +2267,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -2095,6 +2306,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -2300,13 +2512,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -2342,6 +2572,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -2380,6 +2611,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -2687,7 +2919,12 @@ describe("FactoryClient", () => {
                         content_hash: "content_hash",
                         deployed_at: "2024-01-15T09:30:00Z",
                         id: "id",
-                        manifest: { line: { name: "name" }, stages: [{ id: "id" }] },
+                        manifest: {
+                            line: { name: "name" },
+                            stages: [{ id: "id" }],
+                            trigger: { type: "event", event: "islo.line_run.started" },
+                            triggers: [{ type: "event", event: "islo.line_run.started" }],
+                        },
                         version_number: 1,
                     },
                     latest_version_number: 1,
@@ -2754,6 +2991,7 @@ describe("FactoryClient", () => {
                     manager: { agent: "agent" },
                     required_machine_level: "source",
                     run_as: "run_as",
+                    signals: [{ event: "event", stage: "stage" }],
                     stages: [{ id: "id" }],
                     transitions: [
                         { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
@@ -2983,6 +3221,7 @@ describe("FactoryClient", () => {
                     manager: { agent: "agent" },
                     required_machine_level: "source",
                     run_as: "run_as",
+                    signals: [{ event: "event", stage: "stage" }],
                     stages: [{ id: "id" }],
                     transitions: [
                         { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
@@ -3157,6 +3396,7 @@ describe("FactoryClient", () => {
                 manager: { agent: "agent", prompt: "prompt" },
                 required_machine_level: "source",
                 run_as: "run_as",
+                signals: [{ event: "event", stage: "stage" }],
                 stages: [{ id: "id" }],
                 transitions: [
                     { type: "agentic", from: "from", id: "id", instructions: { type: "knowledge", slug: "slug" } },
@@ -3300,11 +3540,14 @@ describe("FactoryClient", () => {
                 {
                     artifact_count: 1,
                     artifacts: [{}],
+                    attention: "question",
                     completed_at: "2024-01-15T09:30:00Z",
                     compute_cost_cents: 1,
                     cost_rated_at: "2024-01-15T09:30:00Z",
                     created_at: "2024-01-15T09:30:00Z",
+                    error: { code: "manifest_no_stages", domain: "platform", message: "message" },
                     error_message: "error_message",
+                    error_summary: "error_summary",
                     factory_id: "factory_id",
                     factory_name: "factory_name",
                     id: "id",
@@ -3318,7 +3561,9 @@ describe("FactoryClient", () => {
                         id: "id",
                         questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                     },
+                    outcome: "outcome",
                     owners: [{ provider: "provider", role: "coordinator" }],
+                    park_kind: "park_kind",
                     region: "region",
                     run_as: { display_name: "display_name", id: "id" },
                     run_params: { key: "value" },
@@ -3326,6 +3571,7 @@ describe("FactoryClient", () => {
                     started_at: "2024-01-15T09:30:00Z",
                     status: "status",
                     stop: { stopped_at: "2024-01-15T09:30:00Z" },
+                    stop_reason: "stop_reason",
                     total_cost_cents: 1,
                     trigger: { source: "source" },
                     triggered_by_actor: { type: "user" },
@@ -3392,13 +3638,31 @@ describe("FactoryClient", () => {
             artifacts: [
                 { external_ref: { key: "value" }, provider: "provider", title: "title", type: "type", url: "url" },
             ],
+            attention: "question",
             budget_used_usd: "budget_used_usd",
+            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
             cost_rated_at: "2024-01-15T09:30:00Z",
             created_at: "2024-01-15T09:30:00Z",
+            error: { code: "manifest_no_stages", domain: "platform", message: "message" },
             error_message: "error_message",
+            error_summary: "error_summary",
+            event_waits: [
+                {
+                    change_id: "change_id",
+                    current_head: true,
+                    event: "event",
+                    event_ids: ["event_ids"],
+                    expected: 1,
+                    expires_at: "2024-01-15T09:30:00Z",
+                    id: "id",
+                    received: 1,
+                    stage: "stage",
+                    status: "waiting",
+                },
+            ],
             factory_id: "factory_id",
             factory_name: "factory_name",
             failure: {
@@ -3434,6 +3698,7 @@ describe("FactoryClient", () => {
                 questions: [{ id: "id", kind: "text", prompt: "prompt" }],
                 stage_name: "stage_name",
             },
+            outcome: "outcome",
             park_kind: "park_kind",
             parked_at: "2024-01-15T09:30:00Z",
             quota_parked_seconds: 1,
@@ -3472,6 +3737,7 @@ describe("FactoryClient", () => {
             started_at: "2024-01-15T09:30:00Z",
             status: "status",
             stop: { actor: { kind: "manager" }, reason: "reason", stopped_at: "2024-01-15T09:30:00Z" },
+            stop_reason: "stop_reason",
             subscription_sessions: [
                 {
                     connection_id: "connection_id",
@@ -3879,7 +4145,12 @@ describe("FactoryClient", () => {
                     deployed_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     input_params: [{ name: "name", type: "string" }],
-                    manifest: { line: { name: "name" }, stages: [{ id: "id" }] },
+                    manifest: {
+                        line: { name: "name" },
+                        stages: [{ id: "id" }],
+                        trigger: { type: "event", event: "islo.line_run.started" },
+                        triggers: [{ type: "event", event: "islo.line_run.started" }],
+                    },
                     version_number: 1,
                 },
             ],

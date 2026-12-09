@@ -3,6 +3,7 @@
 export interface ChatLineRun {
     completed_at?: (string | null) | undefined;
     created_at: string;
+    error_summary?: (string | null) | undefined;
     factory_key: string;
     name: string;
     run_id: string;

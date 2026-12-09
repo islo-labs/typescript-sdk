@@ -5,11 +5,14 @@ import type * as IsloApi from "../index.js";
 export interface LineRunSummary {
     artifact_count?: number | undefined;
     artifacts?: IsloApi.ArtifactSummary[] | undefined;
+    attention?: LineRunSummary.Attention | undefined;
     completed_at?: (string | null) | undefined;
     compute_cost_cents?: number | undefined;
     cost_rated_at?: (string | null) | undefined;
     created_at: string;
+    error?: (IsloApi.LineRunError | null) | undefined;
     error_message?: (string | null) | undefined;
+    error_summary?: (string | null) | undefined;
     factory_id?: (string | null) | undefined;
     factory_name?: (string | null) | undefined;
     failure?: (IsloApi.LineRunFailure | null) | undefined;
@@ -20,7 +23,9 @@ export interface LineRunSummary {
     manager_turns?: IsloApi.ManagerTurnSummary[] | undefined;
     name: string;
     open_question?: (IsloApi.LineRunOpenQuestion | null) | undefined;
+    outcome?: (string | null) | undefined;
     owners?: IsloApi.RunCollaborator[] | undefined;
+    park_kind?: (string | null) | undefined;
     region?: (string | null) | undefined;
     run_as?: (IsloApi.UserRef | null) | undefined;
     run_params?: Record<string, unknown> | undefined;
@@ -28,9 +33,19 @@ export interface LineRunSummary {
     started_at?: (string | null) | undefined;
     status: string;
     stop?: (IsloApi.LineRunStop | null) | undefined;
+    stop_reason?: (string | null) | undefined;
     total_cost_cents?: number | undefined;
     trigger: IsloApi.SrcLinesSchemasRunsTriggerSummary;
     triggered_by_actor?: (IsloApi.LineRunActor | null) | undefined;
     waiting_for_answer?: boolean | undefined;
     waiting_machine?: (IsloApi.WaitingMachine | null) | undefined;
+}
+
+export namespace LineRunSummary {
+    export const Attention = {
+        Question: "question",
+        Running: "running",
+        Idle: "idle",
+    } as const;
+    export type Attention = (typeof Attention)[keyof typeof Attention];
 }

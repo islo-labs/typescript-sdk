@@ -24,6 +24,7 @@ describe("ViewsClient", () => {
                     id: "id",
                     origin_chat_id: "origin_chat_id",
                     owner: "owner",
+                    pinned_at: "2024-01-15T09:30:00Z",
                     profile_revision: "profile_revision",
                     profile_scope: "profile_scope",
                     profile_summary: { key: "value" },
@@ -540,6 +541,61 @@ describe("ViewsClient", () => {
                 view: "view",
                 publication_id: "publication_id",
                 revision: 1,
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("pin_view (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pinned: true };
+        const rawResponseBody = { pinned_at: "2024-01-15T09:30:00Z" };
+
+        server
+            .mockEndpoint()
+            .patch("/views/view/pin")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.views.pinView({
+            view: "view",
+            pinned: true,
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("pin_view (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pinned: true };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .patch("/views/view/pin")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.views.pinView({
+                view: "view",
+                pinned: true,
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });

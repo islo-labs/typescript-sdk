@@ -13,6 +13,7 @@ export interface LineManifestOutput {
     required_machine_level?: (LineManifestOutput.RequiredMachineLevel | null) | undefined;
     /** Member UUID for automatic runs; omitted means tenant context. Only an authenticated member may select themselves. Manual human runs use the initiating member. */
     run_as?: (string | null) | undefined;
+    signals?: IsloApi.EventSignalOutput[] | undefined;
     stages: IsloApi.LineStage[];
     transitions?: IsloApi.LineManifestOutputTransitionsItem[] | undefined;
     trigger?: (IsloApi.LineManifestOutputTrigger | null) | undefined;

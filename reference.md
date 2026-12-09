@@ -4091,6 +4091,58 @@ const response = page.response;
 </dl>
 </details>
 
+<details><summary><code>client.factories.<a href="/src/api/resources/factories/client/Client.ts">stopScopedFactoryChatReply</a>({ ...params }) -> IsloApi.LineRunConversation</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.factories.stopScopedFactoryChatReply({
+    factory_id: "factory_id",
+    run_id: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IsloApi.StopScopedFactoryChatReplyRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FactoriesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.factories.<a href="/src/api/resources/factories/client/Client.ts">getMyFactoryLineRunMembership</a>({ ...params }) -> IsloApi.CollaboratorMembership</code></summary>
 <dl>
 <dd>
@@ -6295,6 +6347,119 @@ await client.agents.getTenantAgentChatInputs({
 </dl>
 </details>
 
+## Changes
+<details><summary><code>client.changes.<a href="/src/api/resources/changes/client/Client.ts">updateFactoryChangePhase</a>({ ...params }) -> IsloApi.FactoryChangeState</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.changes.updateFactoryChangePhase({
+    factory_id: "factory_id",
+    change_id: "change_id",
+    expected_phase: "proposed",
+    idempotency_key: "idempotency_key",
+    phase: "proposed"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IsloApi.ChangePhaseUpdate` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ChangesClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Events
+<details><summary><code>client.events.<a href="/src/api/resources/events/client/Client.ts">emitFactoryEvent</a>({ ...params }) -> IsloApi.IsloCloudEventOutput</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.events.emitFactoryEvent({
+    factory_id: "factory_id",
+    data: {
+        "key": "value"
+    },
+    idempotency_key: "idempotency_key",
+    type: "type"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IsloApi.EventEmitRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `EventsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Machines
 <details><summary><code>client.machines.<a href="/src/api/resources/machines/client/Client.ts">listFactoryMachines</a>({ ...params }) -> core.Page&lt;IsloApi.MachineResponse, IsloApi.ListPageMachineResponse&gt;</code></summary>
 <dl>
@@ -7182,6 +7347,57 @@ await client.factory.listFactoryLineRunEvents({
 <dd>
 
 **request:** `IsloApi.ListFactoryLineRunEventsRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `FactoryClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.factory.<a href="/src/api/resources/factory/client/Client.ts">stopFactoryChatReply</a>({ ...params }) -> IsloApi.LineRunConversation</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.factory.stopFactoryChatReply({
+    run_id: "run_id"
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IsloApi.StopFactoryChatReplyRequest` 
     
 </dd>
 </dl>
@@ -8994,7 +9210,7 @@ await client.integrations.connectAtlassianForge();
 </dl>
 </details>
 
-<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">confirmAtlassianForgePairCode</a>({ ...params }) -> IsloApi.JiraSiteResponse</code></summary>
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">confirmAtlassianForgePairCode</a>() -> void</code></summary>
 <dl>
 <dd>
 
@@ -9007,8 +9223,131 @@ await client.integrations.connectAtlassianForge();
 <dd>
 
 ```typescript
-await client.integrations.confirmAtlassianForgePairCode({
-    code: "code"
+await client.integrations.confirmAtlassianForgePairCode();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">previewAtlassianForgePairCode</a>() -> void</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.previewAtlassianForgePairCode();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">generateAtlassianForgePairingCode</a>() -> IsloApi.JiraGeneratedCodeResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.generateAtlassianForgePairingCode();
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**requestOptions:** `IntegrationsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">confirmAtlassianForgePendingPairing</a>({ ...params }) -> IsloApi.JiraSiteResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.integrations.confirmAtlassianForgePendingPairing({
+    pairing_id: "pairing_id"
 });
 
 ```
@@ -9025,7 +9364,7 @@ await client.integrations.confirmAtlassianForgePairCode({
 <dl>
 <dd>
 
-**request:** `IsloApi.JiraPairCodeRequest` 
+**request:** `IsloApi.JiraPendingRequest` 
     
 </dd>
 </dl>
@@ -9045,7 +9384,7 @@ await client.integrations.confirmAtlassianForgePairCode({
 </dl>
 </details>
 
-<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">previewAtlassianForgePairCode</a>({ ...params }) -> IsloApi.JiraPairPreviewResponse</code></summary>
+<details><summary><code>client.integrations.<a href="/src/api/resources/integrations/client/Client.ts">previewAtlassianForgePendingPairing</a>({ ...params }) -> IsloApi.JiraTenantPairPreviewResponse</code></summary>
 <dl>
 <dd>
 
@@ -9058,8 +9397,8 @@ await client.integrations.confirmAtlassianForgePairCode({
 <dd>
 
 ```typescript
-await client.integrations.previewAtlassianForgePairCode({
-    code: "code"
+await client.integrations.previewAtlassianForgePendingPairing({
+    pairing_id: "pairing_id"
 });
 
 ```
@@ -9076,7 +9415,7 @@ await client.integrations.previewAtlassianForgePairCode({
 <dl>
 <dd>
 
-**request:** `IsloApi.JiraPairCodeRequest` 
+**request:** `IsloApi.JiraPendingRequest` 
     
 </dd>
 </dl>
@@ -12733,7 +13072,7 @@ await client.tenants.listTenantUserIdentifiers({
 </details>
 
 ## Views
-<details><summary><code>client.views.<a href="/src/api/resources/views/client/Client.ts">listViews</a>({ ...params }) -> IsloApi.ListPageViewResponse</code></summary>
+<details><summary><code>client.views.<a href="/src/api/resources/views/client/Client.ts">listViews</a>({ ...params }) -> IsloApi.ListPageViewListItem</code></summary>
 <dl>
 <dd>
 
@@ -13117,6 +13456,58 @@ await client.views.viewContent({
 <dd>
 
 **request:** `IsloApi.ViewContentRequest` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**requestOptions:** `ViewsClient.RequestOptions` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.views.<a href="/src/api/resources/views/client/Client.ts">pinView</a>({ ...params }) -> IsloApi.ViewPinResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```typescript
+await client.views.pinView({
+    view: "view",
+    pinned: true
+});
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `IsloApi.ViewPinUpdate` 
     
 </dd>
 </dl>
