@@ -2,8 +2,8 @@
 
 import type * as IsloApi from "../index.js";
 
-export interface ListPageViewResponse {
-    items: IsloApi.ViewResponse[];
+export interface ListPageViewListItem {
+    items: IsloApi.ViewListItem[];
     next_cursor: string | null;
     total?: (number | null) | undefined;
 }

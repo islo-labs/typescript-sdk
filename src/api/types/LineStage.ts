@@ -10,6 +10,8 @@ export interface LineStage {
     concurrency?: number | undefined;
     description?: (string | null) | undefined;
     effort?: (LineStage.Effort | null) | undefined;
+    /** Agent-stage event declarations. Job-backed stages declare emits on the Job manifest instead. */
+    emits?: Record<string, IsloApi.EventDeclaration> | undefined;
     fanout?: (IsloApi.LineStageFanout | null) | undefined;
     harness?: (LineStage.Harness | null) | undefined;
     id: string;

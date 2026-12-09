@@ -222,28 +222,11 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "code" };
-        const rawResponseBody = {
-            cloud_id: "cloud_id",
-            connected_at: "2024-01-15T09:30:00Z",
-            hostname: "hostname",
-            public_id: "public_id",
-            state: "active",
-        };
 
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
+        server.mockEndpoint().post("/integrations/atlassian/forge/pair-confirm").respondWith().statusCode(200).build();
 
-        const response = await client.integrations.confirmAtlassianForgePairCode({
-            code: "code",
-        });
-        expect(response).toEqual(rawResponseBody);
+        const response = await client.integrations.confirmAtlassianForgePairCode();
+        expect(response).toEqual(undefined);
     });
 
     test("confirm_atlassian_forge_pair_code (2)", async () => {
@@ -254,185 +237,20 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+
         const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
 
         server
             .mockEndpoint()
             .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(401)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.UnauthorizedError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (3)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(403)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.ForbiddenError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (4)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(404)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.NotFoundError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (5)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(409)
             .jsonBody(rawResponseBody)
             .build();
 
         await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
+            return await client.integrations.confirmAtlassianForgePairCode();
         }).rejects.toThrow(IsloApi.ConflictError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (6)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { key: "value" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(422)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (7)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(429)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.TooManyRequestsError);
-    });
-
-    test("confirm_atlassian_forge_pair_code (8)", async () => {
-        const server = mockServerPool.createServer();
-        const client = new Islo({
-            maxRetries: 0,
-            apiKey: "test",
-            apiVersion: "test",
-            environment: { control: server.baseUrl, compute: server.baseUrl },
-        });
-        const rawRequestBody = { code: "x" };
-        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
-
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-confirm")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(503)
-            .jsonBody(rawResponseBody)
-            .build();
-
-        await expect(async () => {
-            return await client.integrations.confirmAtlassianForgePairCode({
-                code: "x",
-            });
-        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
     });
 
     test("preview_atlassian_forge_pair_code (1)", async () => {
@@ -443,22 +261,11 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "code" };
-        const rawResponseBody = { hostname: "hostname", state: "valid" };
 
-        server
-            .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
-            .jsonBody(rawRequestBody)
-            .respondWith()
-            .statusCode(200)
-            .jsonBody(rawResponseBody)
-            .build();
+        server.mockEndpoint().post("/integrations/atlassian/forge/pair-preview").respondWith().statusCode(200).build();
 
-        const response = await client.integrations.previewAtlassianForgePairCode({
-            code: "code",
-        });
-        expect(response).toEqual(rawResponseBody);
+        const response = await client.integrations.previewAtlassianForgePairCode();
+        expect(response).toEqual(undefined);
     });
 
     test("preview_atlassian_forge_pair_code (2)", async () => {
@@ -469,12 +276,211 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+
         const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
 
         server
             .mockEndpoint()
             .post("/integrations/atlassian/forge/pair-preview")
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePairCode();
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("generate_atlassian_forge_pairing_code (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "code", expires_in: 1 };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.generateAtlassianForgePairingCode();
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("generate_atlassian_forge_pairing_code (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.generateAtlassianForgePairingCode();
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("generate_atlassian_forge_pairing_code (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.generateAtlassianForgePairingCode();
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("generate_atlassian_forge_pairing_code (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.generateAtlassianForgePairingCode();
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("generate_atlassian_forge_pairing_code (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.generateAtlassianForgePairingCode();
+        }).rejects.toThrow(IsloApi.TooManyRequestsError);
+    });
+
+    test("generate_atlassian_forge_pairing_code (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairing-codes")
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.generateAtlassianForgePairingCode();
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("confirm_atlassian_forge_pending_pairing (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "pairing_id" };
+        const rawResponseBody = {
+            cloud_id: "cloud_id",
+            connected_at: "2024-01-15T09:30:00Z",
+            hostname: "hostname",
+            public_id: "public_id",
+            state: "active",
+        };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.confirmAtlassianForgePendingPairing({
+            pairing_id: "pairing_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("confirm_atlassian_forge_pending_pairing (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(401)
@@ -482,13 +488,13 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.UnauthorizedError);
     });
 
-    test("preview_atlassian_forge_pair_code (3)", async () => {
+    test("confirm_atlassian_forge_pending_pairing (3)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
@@ -496,12 +502,12 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+        const rawRequestBody = { pairing_id: "x" };
         const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
 
         server
             .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(403)
@@ -509,13 +515,13 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.ForbiddenError);
     });
 
-    test("preview_atlassian_forge_pair_code (4)", async () => {
+    test("confirm_atlassian_forge_pending_pairing (4)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
@@ -523,12 +529,12 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+        const rawRequestBody = { pairing_id: "x" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(404)
@@ -536,13 +542,13 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.NotFoundError);
     });
 
-    test("preview_atlassian_forge_pair_code (5)", async () => {
+    test("confirm_atlassian_forge_pending_pairing (5)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
@@ -550,12 +556,39 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/confirm")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(409)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.ConflictError);
+    });
+
+    test("confirm_atlassian_forge_pending_pairing (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
         const rawResponseBody = { key: "value" };
 
         server
             .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(422)
@@ -563,13 +596,13 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.UnprocessableEntityError);
     });
 
-    test("preview_atlassian_forge_pair_code (6)", async () => {
+    test("confirm_atlassian_forge_pending_pairing (7)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
@@ -577,12 +610,12 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+        const rawRequestBody = { pairing_id: "x" };
         const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
 
         server
             .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(429)
@@ -590,13 +623,13 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.TooManyRequestsError);
     });
 
-    test("preview_atlassian_forge_pair_code (7)", async () => {
+    test("confirm_atlassian_forge_pending_pairing (8)", async () => {
         const server = mockServerPool.createServer();
         const client = new Islo({
             maxRetries: 0,
@@ -604,12 +637,12 @@ describe("IntegrationsClient", () => {
             apiVersion: "test",
             environment: { control: server.baseUrl, compute: server.baseUrl },
         });
-        const rawRequestBody = { code: "x" };
+        const rawRequestBody = { pairing_id: "x" };
         const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
 
         server
             .mockEndpoint()
-            .post("/integrations/atlassian/forge/pair-preview")
+            .post("/integrations/atlassian/forge/pairings/confirm")
             .jsonBody(rawRequestBody)
             .respondWith()
             .statusCode(503)
@@ -617,8 +650,196 @@ describe("IntegrationsClient", () => {
             .build();
 
         await expect(async () => {
-            return await client.integrations.previewAtlassianForgePairCode({
-                code: "x",
+            return await client.integrations.confirmAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.ServiceUnavailableError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (1)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "pairing_id" };
+        const rawResponseBody = { hostname: "hostname", state: "valid", workspace_name: "workspace_name" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(200)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        const response = await client.integrations.previewAtlassianForgePendingPairing({
+            pairing_id: "pairing_id",
+        });
+        expect(response).toEqual(rawResponseBody);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (2)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(401)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnauthorizedError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (3)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(403)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.ForbiddenError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (4)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(404)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.NotFoundError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (5)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { key: "value" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(422)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.UnprocessableEntityError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (6)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(429)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
+            });
+        }).rejects.toThrow(IsloApi.TooManyRequestsError);
+    });
+
+    test("preview_atlassian_forge_pending_pairing (7)", async () => {
+        const server = mockServerPool.createServer();
+        const client = new Islo({
+            maxRetries: 0,
+            apiKey: "test",
+            apiVersion: "test",
+            environment: { control: server.baseUrl, compute: server.baseUrl },
+        });
+        const rawRequestBody = { pairing_id: "x" };
+        const rawResponseBody = { code: "AUTH_REQUIRED", message: "message" };
+
+        server
+            .mockEndpoint()
+            .post("/integrations/atlassian/forge/pairings/preview")
+            .jsonBody(rawRequestBody)
+            .respondWith()
+            .statusCode(503)
+            .jsonBody(rawResponseBody)
+            .build();
+
+        await expect(async () => {
+            return await client.integrations.previewAtlassianForgePendingPairing({
+                pairing_id: "x",
             });
         }).rejects.toThrow(IsloApi.ServiceUnavailableError);
     });

@@ -8,4 +8,5 @@ export type { ViewApproval } from "./ViewApproval.js";
 export type { ViewContentRequest } from "./ViewContentRequest.js";
 export type { ViewCreate } from "./ViewCreate.js";
 export type { ViewEdit } from "./ViewEdit.js";
+export type { ViewPinUpdate } from "./ViewPinUpdate.js";
 export type { ViewPublication } from "./ViewPublication.js";

@@ -201,7 +201,245 @@ export class IntegrationsClient {
     }
 
     /**
-     * @param {IsloApi.JiraPairCodeRequest} request
+     * @deprecated
+     *
+     * @param {IntegrationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.ConflictError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.integrations.confirmAtlassianForgePairCode()
+     */
+    public confirmAtlassianForgePairCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__confirmAtlassianForgePairCode(requestOptions));
+    }
+
+    private async __confirmAtlassianForgePairCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                "integrations/atlassian/forge/pair-confirm",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 409:
+                    throw new IsloApi.ConflictError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/integrations/atlassian/forge/pair-confirm",
+        );
+    }
+
+    /**
+     * @deprecated
+     *
+     * @param {IntegrationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.ConflictError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.integrations.previewAtlassianForgePairCode()
+     */
+    public previewAtlassianForgePairCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__previewAtlassianForgePairCode(requestOptions));
+    }
+
+    private async __previewAtlassianForgePairCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                "integrations/atlassian/forge/pair-preview",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 409:
+                    throw new IsloApi.ConflictError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/integrations/atlassian/forge/pair-preview",
+        );
+    }
+
+    /**
+     * @param {IntegrationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnauthorizedError}
+     * @throws {@link IsloApi.ForbiddenError}
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link IsloApi.TooManyRequestsError}
+     * @throws {@link IsloApi.ServiceUnavailableError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.integrations.generateAtlassianForgePairingCode()
+     */
+    public generateAtlassianForgePairingCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.JiraGeneratedCodeResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__generateAtlassianForgePairingCode(requestOptions));
+    }
+
+    private async __generateAtlassianForgePairingCode(
+        requestOptions?: IntegrationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.JiraGeneratedCodeResponse>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                "integrations/atlassian/forge/pairing-codes",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.JiraGeneratedCodeResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 401:
+                    throw new IsloApi.UnauthorizedError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 403:
+                    throw new IsloApi.ForbiddenError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new IsloApi.TooManyRequestsError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                case 503:
+                    throw new IsloApi.ServiceUnavailableError(
+                        _response.error.body as IsloApi.ErrorResponse,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/integrations/atlassian/forge/pairing-codes",
+        );
+    }
+
+    /**
+     * @param {IsloApi.JiraPendingRequest} request
      * @param {IntegrationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link IsloApi.UnauthorizedError}
@@ -215,19 +453,21 @@ export class IntegrationsClient {
      * @throws {@link errors.IsloApiTimeoutError}
      *
      * @example
-     *     await client.integrations.confirmAtlassianForgePairCode({
-     *         code: "code"
+     *     await client.integrations.confirmAtlassianForgePendingPairing({
+     *         pairing_id: "pairing_id"
      *     })
      */
-    public confirmAtlassianForgePairCode(
-        request: IsloApi.JiraPairCodeRequest,
+    public confirmAtlassianForgePendingPairing(
+        request: IsloApi.JiraPendingRequest,
         requestOptions?: IntegrationsClient.RequestOptions,
     ): core.HttpResponsePromise<IsloApi.JiraSiteResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__confirmAtlassianForgePairCode(request, requestOptions));
+        return core.HttpResponsePromise.fromPromise(
+            this.__confirmAtlassianForgePendingPairing(request, requestOptions),
+        );
     }
 
-    private async __confirmAtlassianForgePairCode(
-        request: IsloApi.JiraPairCodeRequest,
+    private async __confirmAtlassianForgePendingPairing(
+        request: IsloApi.JiraPendingRequest,
         requestOptions?: IntegrationsClient.RequestOptions,
     ): Promise<core.WithRawResponse<IsloApi.JiraSiteResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
@@ -243,7 +483,7 @@ export class IntegrationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)).control,
-                "integrations/atlassian/forge/pair-confirm",
+                "integrations/atlassian/forge/pairings/confirm",
             ),
             method: "POST",
             headers: _headers,
@@ -305,12 +545,12 @@ export class IntegrationsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/integrations/atlassian/forge/pair-confirm",
+            "/integrations/atlassian/forge/pairings/confirm",
         );
     }
 
     /**
-     * @param {IsloApi.JiraPairCodeRequest} request
+     * @param {IsloApi.JiraPendingRequest} request
      * @param {IntegrationsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link IsloApi.UnauthorizedError}
@@ -323,21 +563,23 @@ export class IntegrationsClient {
      * @throws {@link errors.IsloApiTimeoutError}
      *
      * @example
-     *     await client.integrations.previewAtlassianForgePairCode({
-     *         code: "code"
+     *     await client.integrations.previewAtlassianForgePendingPairing({
+     *         pairing_id: "pairing_id"
      *     })
      */
-    public previewAtlassianForgePairCode(
-        request: IsloApi.JiraPairCodeRequest,
+    public previewAtlassianForgePendingPairing(
+        request: IsloApi.JiraPendingRequest,
         requestOptions?: IntegrationsClient.RequestOptions,
-    ): core.HttpResponsePromise<IsloApi.JiraPairPreviewResponse> {
-        return core.HttpResponsePromise.fromPromise(this.__previewAtlassianForgePairCode(request, requestOptions));
+    ): core.HttpResponsePromise<IsloApi.JiraTenantPairPreviewResponse> {
+        return core.HttpResponsePromise.fromPromise(
+            this.__previewAtlassianForgePendingPairing(request, requestOptions),
+        );
     }
 
-    private async __previewAtlassianForgePairCode(
-        request: IsloApi.JiraPairCodeRequest,
+    private async __previewAtlassianForgePendingPairing(
+        request: IsloApi.JiraPendingRequest,
         requestOptions?: IntegrationsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<IsloApi.JiraPairPreviewResponse>> {
+    ): Promise<core.WithRawResponse<IsloApi.JiraTenantPairPreviewResponse>> {
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
             _authRequest.headers,
@@ -351,7 +593,7 @@ export class IntegrationsClient {
             url: core.url.join(
                 (await core.Supplier.get(this._options.baseUrl)) ??
                     (await core.Supplier.get(this._options.environment)).control,
-                "integrations/atlassian/forge/pair-preview",
+                "integrations/atlassian/forge/pairings/preview",
             ),
             method: "POST",
             headers: _headers,
@@ -366,7 +608,10 @@ export class IntegrationsClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return { data: _response.body as IsloApi.JiraPairPreviewResponse, rawResponse: _response.rawResponse };
+            return {
+                data: _response.body as IsloApi.JiraTenantPairPreviewResponse,
+                rawResponse: _response.rawResponse,
+            };
         }
 
         if (_response.error.reason === "status-code") {
@@ -408,7 +653,7 @@ export class IntegrationsClient {
             _response.error,
             _response.rawResponse,
             "POST",
-            "/integrations/atlassian/forge/pair-preview",
+            "/integrations/atlassian/forge/pairings/preview",
         );
     }
 

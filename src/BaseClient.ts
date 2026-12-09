@@ -70,8 +70,8 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
         {
             "X-Fern-Language": "JavaScript",
             "X-Fern-SDK-Name": "@islo-labs/sdk",
-            "X-Fern-SDK-Version": "0.0.42",
-            "User-Agent": "@islo-labs/sdk/0.0.42",
+            "X-Fern-SDK-Version": "0.0.43",
+            "User-Agent": "@islo-labs/sdk/0.0.43",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
             "X-Islo-Api-Version": options?.apiVersion ?? "2026-09-15",

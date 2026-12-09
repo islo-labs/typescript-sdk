@@ -24,6 +24,7 @@ export type { PostFactoryLineRunSurfaceRequest } from "./PostFactoryLineRunSurfa
 export type { RenameFactoryLineRunRequest } from "./RenameFactoryLineRunRequest.js";
 export type { RetryFactoryLineRunRequest } from "./RetryFactoryLineRunRequest.js";
 export type { SteerFactoryLineRunRequest } from "./SteerFactoryLineRunRequest.js";
+export type { StopFactoryChatReplyRequest } from "./StopFactoryChatReplyRequest.js";
 export type { StopFactoryLineRunRequest } from "./StopFactoryLineRunRequest.js";
 export type { TriggerFactoryLineRunRequest } from "./TriggerFactoryLineRunRequest.js";
 export type { UpdateFactoryLineRequest } from "./UpdateFactoryLineRequest.js";

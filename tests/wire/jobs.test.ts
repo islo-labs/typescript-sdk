@@ -73,6 +73,7 @@ describe("JobsClient", () => {
                 deployed_at: "2024-01-15T09:30:00Z",
                 id: "id",
                 manifest: {
+                    emits: { key: { schema: { key: "value" } } },
                     job: { name: "name" },
                     run: { tasks: [{ name: "name", steps: [{}] }] },
                     schedule: { cron: "cron" },
@@ -173,6 +174,7 @@ describe("JobsClient", () => {
             deployed_at: "2024-01-15T09:30:00Z",
             id: "id",
             manifest: {
+                emits: { key: { schema: { key: "value" } } },
                 job: { description: "description", name: "name", version: "version" },
                 outputs: { key: { type: "string" } },
                 run: {
@@ -1173,6 +1175,7 @@ describe("JobsClient", () => {
             deployed_at: "2024-01-15T09:30:00Z",
             id: "id",
             manifest: {
+                emits: { key: { schema: { key: "value" } } },
                 job: { description: "description", name: "name", version: "version" },
                 outputs: { key: { type: "string" } },
                 run: {

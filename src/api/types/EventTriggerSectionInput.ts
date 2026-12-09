@@ -3,20 +3,10 @@
 import type * as IsloApi from "../index.js";
 
 export interface EventTriggerSectionInput {
-    event: EventTriggerSectionInput.Event;
+    event: string;
     filters?: IsloApi.LineConditionInput[] | undefined;
     id?: string | undefined;
     lines?: (string[] | null) | undefined;
     outputs?: Record<string, IsloApi.TriggerPathBinding> | undefined;
     selector?: (Record<string, unknown> | null) | undefined;
-}
-
-export namespace EventTriggerSectionInput {
-    export const Event = {
-        IsloLineRunStarted: "islo.line_run.started",
-        IsloLineRunFinished: "islo.line_run.finished",
-        IsloLineRunStageStarted: "islo.line_run.stage_started",
-        IsloLineRunStageFinished: "islo.line_run.stage_finished",
-    } as const;
-    export type Event = (typeof Event)[keyof typeof Event];
 }
