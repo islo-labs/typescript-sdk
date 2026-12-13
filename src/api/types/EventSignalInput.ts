@@ -3,14 +3,10 @@
 import type * as IsloApi from "../index.js";
 
 export interface EventSignalInput {
-    all_repositories?: boolean | undefined;
-    change?: boolean | undefined;
     coalesce_seconds?: number | undefined;
-    current_head?: boolean | undefined;
     delivery?: EventSignalInput.Delivery | undefined;
     event: string;
     filters?: IsloApi.LineConditionInput[] | undefined;
-    latest_wins?: boolean | undefined;
     stage: string;
 }
 

@@ -2,7 +2,6 @@
 
 import { AgentsClient } from "./api/resources/agents/client/Client.js";
 import { ByoClient } from "./api/resources/byo/client/Client.js";
-import { ChangesClient } from "./api/resources/changes/client/Client.js";
 import { CloudRolesClient } from "./api/resources/cloudRoles/client/Client.js";
 import { ComputeEventsClient } from "./api/resources/computeEvents/client/Client.js";
 import { ContainerRegistriesClient } from "./api/resources/containerRegistries/client/Client.js";
@@ -46,7 +45,6 @@ export class Islo {
     protected _environments: EnvironmentsClient | undefined;
     protected _factories: FactoriesClient | undefined;
     protected _agents: AgentsClient | undefined;
-    protected _changes: ChangesClient | undefined;
     protected _events: EventsClient | undefined;
     protected _machines: MachinesClient | undefined;
     protected _factory: FactoryClient | undefined;
@@ -99,10 +97,6 @@ export class Islo {
 
     public get agents(): AgentsClient {
         return (this._agents ??= new AgentsClient(this._options));
-    }
-
-    public get changes(): ChangesClient {
-        return (this._changes ??= new ChangesClient(this._options));
     }
 
     public get events(): EventsClient {
