@@ -3531,7 +3531,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -3542,11 +3541,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -3750,7 +3746,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -3761,11 +3756,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -3977,7 +3969,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -3988,11 +3979,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -5086,7 +5074,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -5097,11 +5084,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -5309,7 +5293,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -5320,11 +5303,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -5532,7 +5512,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -5543,11 +5522,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,
@@ -6519,7 +6495,6 @@ describe("FactoriesClient", () => {
             ],
             attention: "question",
             budget_used_usd: "budget_used_usd",
-            change_id: "change_id",
             chat_settings: { effort: "effort", harness: "harness", model: "model", model_provider: "model_provider" },
             completed_at: "2024-01-15T09:30:00Z",
             compute_cost_cents: 1,
@@ -6530,11 +6505,8 @@ describe("FactoriesClient", () => {
             error_summary: "error_summary",
             event_waits: [
                 {
-                    change_id: "change_id",
-                    current_head: true,
                     event: "event",
                     event_ids: ["event_ids"],
-                    expected: 1,
                     expires_at: "2024-01-15T09:30:00Z",
                     id: "id",
                     received: 1,

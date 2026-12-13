@@ -8,7 +8,6 @@ export interface LineRunDetail {
     artifacts?: IsloApi.ArtifactSummary[] | undefined;
     attention?: LineRunDetail.Attention | undefined;
     budget_used_usd?: (string | null) | undefined;
-    change_id?: (string | null) | undefined;
     chat_settings?: (IsloApi.TenantChatSettings | null) | undefined;
     completed_at?: (string | null) | undefined;
     compute_cost_cents?: number | undefined;

@@ -5,7 +5,6 @@ import type * as IsloApi from "../index.js";
 export interface IsloCloudEventOutput {
     actor?: (IsloApi.EventActor | null) | undefined;
     causationid?: (string | null) | undefined;
-    changeid?: (string | null) | undefined;
     data: Record<string, unknown>;
     datacontenttype?: IsloCloudEventOutput.Datacontenttype | undefined;
     depth?: number | undefined;

@@ -3,9 +3,6 @@
 import type * as IsloApi from "../index.js";
 
 export interface EventMatchInput {
-    all_repositories?: boolean | undefined;
-    change?: boolean | undefined;
-    current_head?: boolean | undefined;
     event: string;
     filters?: IsloApi.LineConditionInput[] | undefined;
 }

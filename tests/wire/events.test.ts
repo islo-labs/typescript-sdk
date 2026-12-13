@@ -17,7 +17,6 @@ describe("EventsClient", () => {
         const rawResponseBody = {
             actor: { display_name: "display_name", id: "id", type: "user" },
             causationid: "causationid",
-            changeid: "changeid",
             data: { key: "value" },
             datacontenttype: "application/json",
             depth: 1,
