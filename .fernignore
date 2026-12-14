@@ -22,6 +22,9 @@ tests/custom.test.ts
 # builds, publishes to npm via Trusted Publishing, and pushes the
 # v<version> tag.
 .github/workflows/release.yml
+
+# Preserve the CI publish guard that restricts publishing to release refs.
+.github/workflows/ci.yml
 .fern/replay.lock
 .fern/replay.yml
 .gitattributes
