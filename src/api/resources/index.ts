@@ -3,8 +3,6 @@ export * as agents from "./agents/index.js";
 export * from "./agents/types/index.js";
 export * from "./byo/client/requests/index.js";
 export * as byo from "./byo/index.js";
-export * from "./changes/client/requests/index.js";
-export * as changes from "./changes/index.js";
 export * from "./cloudRoles/client/requests/index.js";
 export * as cloudRoles from "./cloudRoles/index.js";
 export * from "./computeEvents/client/requests/index.js";

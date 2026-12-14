@@ -6347,62 +6347,6 @@ await client.agents.getTenantAgentChatInputs({
 </dl>
 </details>
 
-## Changes
-<details><summary><code>client.changes.<a href="/src/api/resources/changes/client/Client.ts">updateFactoryChangePhase</a>({ ...params }) -> IsloApi.FactoryChangeState</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```typescript
-await client.changes.updateFactoryChangePhase({
-    factory_id: "factory_id",
-    change_id: "change_id",
-    expected_phase: "proposed",
-    idempotency_key: "idempotency_key",
-    phase: "proposed"
-});
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**request:** `IsloApi.ChangePhaseUpdate` 
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**requestOptions:** `ChangesClient.RequestOptions` 
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
 ## Events
 <details><summary><code>client.events.<a href="/src/api/resources/events/client/Client.ts">emitFactoryEvent</a>({ ...params }) -> IsloApi.IsloCloudEventOutput</code></summary>
 <dl>
