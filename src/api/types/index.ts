@@ -523,3 +523,5 @@ export * from "./WebhookTriggerSection.js";
 export * from "./WebSurfaceTarget.js";
 export * from "./WindowLimitReset.js";
 export * from "./Working.js";
+export * from "./EventTypeCatalog.js";
+export * from "./EventTypeDetails.js";
