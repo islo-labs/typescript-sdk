@@ -308,7 +308,18 @@
             },
             "default": "./dist/cjs/api/resources/webhooks/exports.js"
         },
-        "./package.json": "./package.json"
+        "./package.json": "./package.json",
+        "./eventTypes": {
+            "import": {
+                "types": "./dist/esm/api/resources/eventTypes/exports.d.mts",
+                "default": "./dist/esm/api/resources/eventTypes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/eventTypes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/eventTypes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/eventTypes/exports.js"
+        }
     },
     "files": [
         "dist",
