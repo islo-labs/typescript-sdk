@@ -54,3 +54,5 @@ export * as views from "./views/index.js";
 export * from "./views/types/index.js";
 export * from "./webhooks/client/requests/index.js";
 export * as webhooks from "./webhooks/index.js";
+export * from "./eventTypes/client/requests/index.js";
+export * as eventTypes from "./eventTypes/index.js";

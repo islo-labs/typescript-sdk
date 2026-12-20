@@ -8,6 +8,7 @@ import { ContainerRegistriesClient } from "./api/resources/containerRegistries/c
 import { CreditsClient } from "./api/resources/credits/client/Client.js";
 import { EnvironmentsClient } from "./api/resources/environments/client/Client.js";
 import { EventsClient } from "./api/resources/events/client/Client.js";
+import { EventTypesClient } from "./api/resources/eventTypes/client/Client.js";
 import { FactoriesClient } from "./api/resources/factories/client/Client.js";
 import { FactoryClient } from "./api/resources/factory/client/Client.js";
 import { GatewayProfilesClient } from "./api/resources/gatewayProfiles/client/Client.js";
@@ -45,6 +46,7 @@ export class Islo {
     protected _environments: EnvironmentsClient | undefined;
     protected _factories: FactoriesClient | undefined;
     protected _agents: AgentsClient | undefined;
+    protected _eventTypes: EventTypesClient | undefined;
     protected _events: EventsClient | undefined;
     protected _machines: MachinesClient | undefined;
     protected _factory: FactoryClient | undefined;
@@ -97,6 +99,10 @@ export class Islo {
 
     public get agents(): AgentsClient {
         return (this._agents ??= new AgentsClient(this._options));
+    }
+
+    public get eventTypes(): EventTypesClient {
+        return (this._eventTypes ??= new EventTypesClient(this._options));
     }
 
     public get events(): EventsClient {
