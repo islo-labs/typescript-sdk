@@ -14,6 +14,7 @@ export interface AgentChatUpdate {
     region: string;
     sandbox_name: string;
     session_name: string;
+    archived?: boolean | null;
     pinned?: boolean | null;
     title?: string | null;
 }

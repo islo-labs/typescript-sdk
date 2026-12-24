@@ -6885,4 +6885,168 @@ export class FactoriesClient {
             "/factories/{factory}/line-suggestions/{key}/preview",
         );
     }
+    /**
+     * @param {IsloApi.RunArchiveRequest} request
+     * @param {FactoriesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.factories.archiveScopedLineRun({
+     *         factory_id: "factory_id",
+     *         run_id: "run_id",
+     *         archived: true
+     *     })
+     */
+    public archiveScopedLineRun(
+        request: IsloApi.RunArchiveRequest,
+        requestOptions?: FactoriesClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.RunArchiveResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__archiveScopedLineRun(request, requestOptions));
+    }
+
+    private async __archiveScopedLineRun(
+        request: IsloApi.RunArchiveRequest,
+        requestOptions?: FactoriesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.RunArchiveResponse>> {
+        const { factory_id: factoryId, run_id: runId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `factories/${core.url.encodePathParam(factoryId)}/line-runs/${core.url.encodePathParam(runId)}/archive`,
+            ),
+            method: "PATCH",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.RunArchiveResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(
+                        _response.error.body as IsloApi.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "PATCH",
+            "/factories/{factory_id}/line-runs/{run_id}/archive",
+        );
+    }
+
+    /**
+     * @param {IsloApi.ListRecentRequest} request
+     * @param {FactoriesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link IsloApi.UnprocessableEntityError}
+     * @throws {@link errors.IsloApiError}
+     * @throws {@link errors.IsloApiTimeoutError}
+     *
+     * @example
+     *     await client.factories.listRecent({
+     *         factory: "factory"
+     *     })
+     */
+    public listRecent(
+        request: IsloApi.ListRecentRequest,
+        requestOptions?: FactoriesClient.RequestOptions,
+    ): core.HttpResponsePromise<IsloApi.ListPageRecentItem> {
+        return core.HttpResponsePromise.fromPromise(this.__listRecent(request, requestOptions));
+    }
+
+    private async __listRecent(
+        request: IsloApi.ListRecentRequest,
+        requestOptions?: FactoriesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<IsloApi.ListPageRecentItem>> {
+        const { factory, limit, cursor, kind, sort, archived } = request;
+        const _queryParams: Record<string, unknown> = {
+            limit,
+            cursor,
+            kind: kind !== undefined ? kind : undefined,
+            sort,
+            archived,
+        };
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-Islo-Api-Version": requestOptions?.apiVersion ?? this._options?.apiVersion ?? "2026-09-15",
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).control,
+                `factories/${core.url.encodePathParam(factory)}/recent`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url
+                .queryBuilder()
+                .addMany(_queryParams)
+                .mergeAdditional(requestOptions?.queryParams)
+                .build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as IsloApi.ListPageRecentItem, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 422:
+                    throw new IsloApi.UnprocessableEntityError(
+                        _response.error.body as IsloApi.HttpValidationError,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.IsloApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/factories/{factory}/recent");
+    }
 }

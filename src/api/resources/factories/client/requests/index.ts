@@ -53,6 +53,7 @@ export type { ListFactoryResourceJobsRequest } from "./ListFactoryResourceJobsRe
 export type { ListFactoryResourceLatestLineRunsRequest } from "./ListFactoryResourceLatestLineRunsRequest.js";
 export type { ListFactoryResourceLineRunFacetsRequest } from "./ListFactoryResourceLineRunFacetsRequest.js";
 export type { ListFactoryResourceLinesRequest } from "./ListFactoryResourceLinesRequest.js";
+export type { ListRecentRequest } from "./ListRecentRequest.js";
 export type { ListScopedFactoryJobRunsRequest } from "./ListScopedFactoryJobRunsRequest.js";
 export type { ListScopedFactoryJobVersionsRequest } from "./ListScopedFactoryJobVersionsRequest.js";
 export type { ListScopedFactoryLineRunEventsRequest } from "./ListScopedFactoryLineRunEventsRequest.js";
@@ -67,6 +68,7 @@ export type { PreviewFactoryLineSuggestionRequest } from "./PreviewFactoryLineSu
 export type { RenameScopedFactoryLineRunRequest } from "./RenameScopedFactoryLineRunRequest.js";
 export type { RestoreFactoryKnowledgeVersionRequest } from "./RestoreFactoryKnowledgeVersionRequest.js";
 export type { RetryScopedFactoryLineRunRequest } from "./RetryScopedFactoryLineRunRequest.js";
+export type { RunArchiveRequest } from "./RunArchiveRequest.js";
 export type { SteerScopedFactoryLineRunRequest } from "./SteerScopedFactoryLineRunRequest.js";
 export type { StopScopedFactoryChatReplyRequest } from "./StopScopedFactoryChatReplyRequest.js";
 export type { StopScopedFactoryJobRunRequest } from "./StopScopedFactoryJobRunRequest.js";

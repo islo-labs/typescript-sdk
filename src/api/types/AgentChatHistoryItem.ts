@@ -2,6 +2,7 @@
 
 export interface AgentChatHistoryItem {
     agent: string | null;
+    archived_at?: (string | null) | undefined;
     created_at?: (string | null) | undefined;
     deleted_at?: (string | null) | undefined;
     effort?: (string | null) | undefined;
